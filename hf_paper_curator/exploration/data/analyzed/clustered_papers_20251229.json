@@ -1,0 +1,1375 @@
+{
+  "papers": [
+    {
+      "id": "2512.17220",
+      "title": "Mindscape-Aware Retrieval Augmented Generation for Improved Long Context Understanding",
+      "abstract": "Humans understand long and complex texts by relying on a holistic semantic representation of the content. This global view helps organize prior knowledge, interpret new information, and integrate evidence dispersed across a document, as revealed by the Mindscape-Aware Capability of humans in psychology. Current Retrieval-Augmented Generation (RAG) systems lack such guidance and therefore struggle with long-context tasks. In this paper, we propose Mindscape-Aware RAG (MiA-RAG), the first approach that equips LLM-based RAG systems with explicit global context awareness. MiA-RAG builds a mindscape through hierarchical summarization and conditions both retrieval and generation on this global semantic representation. This enables the retriever to form enriched query embeddings and the generator to reason over retrieved evidence within a coherent global context. We evaluate MiA-RAG across diverse long-context and bilingual benchmarks for evidence-based understanding and global sense-making. It consistently surpasses baselines, and further analysis shows that it aligns local details with a coherent global representation, enabling more human-like long-context retrieval and reasoning.",
+      "summary": "Humans understand long and complex texts by relying on a holistic semantic representation of the content. This global view helps organize prior knowledge, interpret new information, and integrate evidence dispersed across a document, as revealed by the Mindscape-Aware Capability of humans in psychology. Current Retrieval-Augmented Generation (RAG) systems lack such guidance and therefore struggle with long-context tasks. In this paper, we propose Mindscape-Aware RAG (MiA-RAG), the first approach that equips LLM-based RAG systems with explicit global context awareness. MiA-RAG builds a mindscape through hierarchical summarization and conditions both retrieval and generation on this global semantic representation. This enables the retriever to form enriched query embeddings and the generator to reason over retrieved evidence within a coherent global context. We evaluate MiA-RAG across diverse long-context and bilingual benchmarks for evidence-based understanding and global sense-making. It consistently surpasses baselines, and further analysis shows that it aligns local details with a coherent global representation, enabling more human-like long-context retrieval and reasoning.",
+      "upvotes": 31,
+      "daily_rank": 1,
+      "published_date": "2025-12-19T04:08:29.000Z",
+      "published_at": "2025-12-19T04:08:29.000Z",
+      "submitted_at": "2025-12-29T00:41:08.445Z",
+      "scraped_at": "2025-12-29T12:42:20.710154",
+      "authors": [
+        "Yuqing Li",
+        "Jiangnan Li",
+        "Zheng Lin",
+        "Ziyan Zhou",
+        "Junjie Wu",
+        "Weiping Wang",
+        "Jie Zhou",
+        "Mo Yu"
+      ],
+      "institutions": [
+        "Tencent"
+      ],
+      "organization": "Tencent",
+      "organization_short": "tencent",
+      "arxiv_id": "2512.17220",
+      "arxiv_url": "https://arxiv.org/abs/2512.17220",
+      "pdf_url": "https://arxiv.org/pdf/2512.17220.pdf",
+      "hf_url": "https://huggingface.co/papers/2512.17220",
+      "huggingface_url": "https://huggingface.co/papers/2512.17220",
+      "github_url": "",
+      "project_url": "",
+      "github_stars": 0,
+      "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2512.17220.png",
+      "media_urls": [],
+      "num_comments": 1,
+      "is_author_participating": false,
+      "comments": [],
+      "submitted_by": "BishopGorov",
+      "ai_summary": "MiA-RAG, a Mindscape-Aware Retrieval-Augmented Generation system, enhances LLM-based RAG with global context awareness through hierarchical summarization, improving long-context tasks and evidence-based understanding.",
+      "ai_keywords": [
+        "Mindscape-Aware Capability",
+        "Retrieval-Augmented Generation (RAG)",
+        "MiA-RAG",
+        "LLM-based RAG systems",
+        "hierarchical summarization",
+        "query embeddings",
+        "global semantic representation",
+        "evidence-based understanding",
+        "global sense-making"
+      ],
+      "badges": [
+        "#1 Paper of the day"
+      ],
+      "models_citing": 0,
+      "datasets_citing": 0,
+      "spaces_citing": 0,
+      "collections": [],
+      "analysis": {
+        "motivation": "This work addresses the challenge of understanding and reasoning over long and complex contexts in NLP tasks. Existing Retrieval-Augmented Generation (RAG) systems struggle with long-context tasks due to a lack of holistic semantic representation, which humans use for reasoning and evidence integration. The paper introduces a novel approach inspired by human cognitive processes to enhance retrieval and generation in such systems.",
+        "problem_formulation": "The paper formulates the problem of enabling Retrieval-Augmented Generation systems to perform Mindscape-Aware thinking, which involves holistic semantic representation for enriched understanding, selective retrieval, and integrative reasoning over long contexts. Challenges include the limited context awareness of current RAG systems and asymmetry between retrieval and generation components in terms of global context integration.",
+        "methodology": "The proposed solution, Mindscape-Aware RAG (MiA-RAG), includes two innovations: 1) hierarchical summarization to construct a global semantic memory (mindscape), which represents the overall context of the document; 2) conditioning both retrieval and generation on this global memory. Mindscape-Aware Retrieval integrates global semantic context into query embeddings for improved retrieval, while Mindscape-Aware Generation incorporates global memory into the generator’s inputs to ensure coherent synthesis and reasoning. The framework is trained to align local details with a global semantic frame, leading to improved task performance.",
+        "results": {
+          "key_findings": [
+            "MiA-RAG consistently surpasses baseline models across diverse benchmarks for long-context understanding.",
+            "MiA-RAG-14B achieves the best average rank in benchmark evaluations, outperforming even larger models like Vanilla-RAG-72B.",
+            "The mindscape-aware approach reshapes query embeddings to align with global semantic context, improving retrieval and reasoning."
+          ],
+          "metrics": {
+            "accuracy": "Not mentioned",
+            "F1": "Not mentioned"
+          },
+          "datasets": [
+            "Not mentioned"
+          ],
+          "baselines": [
+            "Vanilla-RAG (14B)",
+            "Vanilla-RAG (72B)",
+            "GraphRAG"
+          ]
+        },
+        "ablations": "Not mentioned",
+        "related_work": "The paper builds on prior work in RAG systems (e.g., Lewis et al., 2020; Zhu et al., 2025) and incorporates insights from psychology and neuroscience about human semantic representation and cognition. It improves on these works by introducing a global semantic memory to guide retrieval and generation, addressing limitations of existing approaches in handling long contexts.",
+        "training_approach": "Supervised",
+        "limitations": [
+          "The paper does not explicitly mention the computational cost of implementing hierarchical summarization and mindscape-aware training, which could be significant.",
+          "Limited details are provided about the datasets and tasks used for evaluation, making reproducibility challenging."
+        ],
+        "future_work": [
+          "Exploring the application of MiA-RAG in more diverse domains such as code generation and personalized AI assistants.",
+          "Investigating methods to further optimize the construction of hierarchical summaries for scalability."
+        ],
+        "simple_explanation": "This paper introduces MiA-RAG, a system that mimics human cognitive processes to understand long and complex texts better. It uses summaries to create a global memory, which helps the system retrieve relevant information and generate coherent responses.",
+        "example": "Not applicable",
+        "problem_domain": "Natural Language Processing (NLP)",
+        "sub_domain": "Question Answering and Long Document Understanding",
+        "innovation_score": 8,
+        "technical_keywords": [
+          "Retrieval-Augmented Generation",
+          "Mindscape-Aware Capability",
+          "Hierarchical Summarization",
+          "Long-context Understanding",
+          "Global Semantic Representation"
+        ],
+        "analysis_type": "full_pdf",
+        "content_length": 45490
+      },
+      "cluster_id": 0
+    },
+    {
+      "id": "2512.17504",
+      "title": "InsertAnywhere: Bridging 4D Scene Geometry and Diffusion Models for Realistic Video Object Insertion",
+      "abstract": "Recent advances in diffusion-based video generation have opened new possibilities for controllable video editing, yet realistic video object insertion (VOI) remains challenging due to limited 4D scene understanding and inadequate handling of occlusion and lighting effects. We present InsertAnywhere, a new VOI framework that achieves geometrically consistent object placement and appearance-faithful video synthesis. Our method begins with a 4D aware mask generation module that reconstructs the scene geometry and propagates user specified object placement across frames while maintaining temporal coherence and occlusion consistency. Building upon this spatial foundation, we extend a diffusion based video generation model to jointly synthesize the inserted object and its surrounding local variations such as illumination and shading. To enable supervised training, we introduce ROSE++, an illumination aware synthetic dataset constructed by transforming the ROSE object removal dataset into triplets of object removed video, object present video, and a VLM generated reference image. Through extensive experiments, we demonstrate that our framework produces geometrically plausible and visually coherent object insertions across diverse real world scenarios, significantly outperforming existing research and commercial models.",
+      "summary": "Recent advances in diffusion-based video generation have opened new possibilities for controllable video editing, yet realistic video object insertion (VOI) remains challenging due to limited 4D scene understanding and inadequate handling of occlusion and lighting effects. We present InsertAnywhere, a new VOI framework that achieves geometrically consistent object placement and appearance-faithful video synthesis. Our method begins with a 4D aware mask generation module that reconstructs the scene geometry and propagates user specified object placement across frames while maintaining temporal coherence and occlusion consistency. Building upon this spatial foundation, we extend a diffusion based video generation model to jointly synthesize the inserted object and its surrounding local variations such as illumination and shading. To enable supervised training, we introduce ROSE++, an illumination aware synthetic dataset constructed by transforming the ROSE object removal dataset into triplets of object removed video, object present video, and a VLM generated reference image. Through extensive experiments, we demonstrate that our framework produces geometrically plausible and visually coherent object insertions across diverse real world scenarios, significantly outperforming existing research and commercial models.",
+      "upvotes": 27,
+      "daily_rank": 2,
+      "published_date": "2025-12-19T12:14:36.000Z",
+      "published_at": "2025-12-19T12:14:36.000Z",
+      "submitted_at": "2025-12-29T00:07:19.171Z",
+      "scraped_at": "2025-12-29T12:42:20.710181",
+      "authors": [
+        "Hoiyeong Jin",
+        "Hyojin Jang",
+        "Jeongho Kim",
+        "Junha Hyung",
+        "Kinam Kim",
+        "Dongjin Kim",
+        "Huijin Choi",
+        "Hyeonji Kim",
+        "Jaegul Choo"
+      ],
+      "institutions": [
+        "KAIST AI"
+      ],
+      "organization": "KAIST AI",
+      "organization_short": "kaist-ai",
+      "arxiv_id": "2512.17504",
+      "arxiv_url": "https://arxiv.org/abs/2512.17504",
+      "pdf_url": "https://arxiv.org/pdf/2512.17504.pdf",
+      "hf_url": "https://huggingface.co/papers/2512.17504",
+      "huggingface_url": "https://huggingface.co/papers/2512.17504",
+      "github_url": "https://github.com/myyzzzoooo/InsertAnywhere",
+      "project_url": "https://myyzzzoooo.github.io/InsertAnywhere/",
+      "github_stars": 3,
+      "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2512.17504.png",
+      "media_urls": [
+        "https://cdn-uploads.huggingface.co/production/uploads/6726857c88f2f9df27225d48/ZFmCv5gVUK7FY4ivZnTJY.mp4"
+      ],
+      "num_comments": 1,
+      "is_author_participating": true,
+      "comments": [],
+      "submitted_by": "myyzzzoooo",
+      "ai_summary": "InsertAnywhere framework enhances video object insertion by generating geometrically consistent and visually coherent scenarios through 4D aware mask generation and diffusion-based synthesis.",
+      "ai_keywords": [
+        "diffusion-based video generation",
+        "realistic video object insertion",
+        "4D scene understanding",
+        "occlusion effects",
+        "geometrically consistent object placement",
+        "appearance-faithful video synthesis",
+        "4D aware mask generation",
+        "diffusion based video generation model",
+        "ROSE++",
+        "illumination aware synthetic dataset",
+        "object removal dataset",
+        "VLM generated reference image",
+        "geometrically plausible",
+        "visually coherent object insertions"
+      ],
+      "badges": [
+        "#2 Paper of the day"
+      ],
+      "models_citing": 0,
+      "datasets_citing": 0,
+      "spaces_citing": 0,
+      "collections": [],
+      "analysis": {
+        "motivation": "This work is important because it aims to solve the problem of realistic video object insertion (VOI), a key task in video editing for applications such as advertising and film production. The paper addresses the challenges of maintaining geometric consistency, temporal coherence, and realistic lighting effects, which are limitations in current methods.",
+        "problem_formulation": "The problem is to insert objects into videos in a geometrically consistent and visually realistic manner. Challenges include handling 4D scene geometry for accurate object placement, maintaining temporal coherence across frames, managing occlusions, and synthesizing local variations like lighting and shading effects.",
+        "methodology": "The paper introduces 'InsertAnywhere,' a framework that first reconstructs the input video into a 4D scene representation to generate a mask sequence for object placement. The user specifies the object's position, size, and pose in the first frame, and the system propagates this information across all frames using flow fields. A diffusion-based video generation model is then used to synthesize the inserted object along with local scene adjustments. The authors also extend the ROSE dataset to create ROSE++, a triplet dataset tailored for training the model by inverting the object removal task into an insertion task.",
+        "results": {
+          "key_findings": [
+            "InsertAnywhere achieves geometrically plausible and visually coherent object insertions.",
+            "The framework outperforms existing research and commercial models in handling occlusions and lighting effects.",
+            "It demonstrates high-quality VOI across diverse real-world scenarios, including complex camera motions."
+          ],
+          "metrics": {
+            "accuracy": "Not mentioned",
+            "F1": "Not mentioned"
+          },
+          "datasets": [
+            "ROSE++"
+          ],
+          "baselines": [
+            "KLing",
+            "Pika Pro"
+          ]
+        },
+        "ablations": "Not mentioned",
+        "related_work": "The paper builds on prior work in diffusion-based video generation and video inpainting. It improves upon these methods by addressing the limitations of spatial masking and inpainting-only approaches, such as inadequate handling of occlusions and local scene variations. It also extends the ROSE dataset to enable supervised training for VOI.",
+        "training_approach": "supervised",
+        "limitations": [
+          "Metrics for quantitative evaluation are not explicitly provided.",
+          "The generalization of the model to unseen datasets or scenarios is not discussed."
+        ],
+        "future_work": [
+          "Extending the framework to support more complex object appearances and interactions.",
+          "Improving the model's scalability and efficiency for longer video sequences or higher resolutions."
+        ],
+        "simple_explanation": "InsertAnywhere is a system that can insert objects into videos in a way that looks natural and consistent across frames. It uses 4D scene geometry to ensure proper placement and a diffusion model to handle lighting and shading effects.",
+        "example": "Given a video of a moving car and a user-specified object like a billboard, InsertAnywhere can place the billboard into the video so that it appears naturally integrated, even as the camera moves and lighting changes.",
+        "problem_domain": "Computer Vision",
+        "sub_domain": "Video Generation",
+        "innovation_score": 8,
+        "technical_keywords": [
+          "video object insertion",
+          "4D scene geometry",
+          "diffusion models",
+          "video inpainting",
+          "temporal coherence"
+        ],
+        "analysis_type": "full_pdf",
+        "content_length": 31097
+      },
+      "cluster_id": 2
+    },
+    {
+      "id": "2512.22047",
+      "title": "MAI-UI Technical Report: Real-World Centric Foundation GUI Agents",
+      "abstract": "The development of GUI agents could revolutionize the next generation of human-computer interaction. Motivated by this vision, we present MAI-UI, a family of foundation GUI agents spanning the full spectrum of sizes, including 2B, 8B, 32B, and 235B-A22B variants. We identify four key challenges to realistic deployment: the lack of native agent-user interaction, the limits of UI-only operation, the absence of a practical deployment architecture, and brittleness in dynamic environments. MAI-UI addresses these issues with a unified methodology: a self-evolving data pipeline that expands the navigation data to include user interaction and MCP tool calls, a native device-cloud collaboration system routes execution by task state, and an online RL framework with advanced optimizations to scale parallel environments and context length. MAI-UI establishes new state-of-the-art across GUI grounding and mobile navigation. On grounding benchmarks, it reaches 73.5% on ScreenSpot-Pro, 91.3% on MMBench GUI L2, 70.9% on OSWorld-G, and 49.2% on UI-Vision, surpassing Gemini-3-Pro and Seed1.8 on ScreenSpot-Pro. On mobile GUI navigation, it sets a new SOTA of 76.7% on AndroidWorld, surpassing UI-Tars-2, Gemini-2.5-Pro and Seed1.8. On MobileWorld, MAI-UI obtains 41.7% success rate, significantly outperforming end-to-end GUI models and competitive with Gemini-3-Pro based agentic frameworks. Our online RL experiments show significant gains from scaling parallel environments from 32 to 512 (+5.2 points) and increasing environment step budget from 15 to 50 (+4.3 points). Finally, the native device-cloud collaboration system improves on-device performance by 33%, reduces cloud model calls by over 40%, and preserves user privacy.",
+      "summary": "The development of GUI agents could revolutionize the next generation of human-computer interaction. Motivated by this vision, we present MAI-UI, a family of foundation GUI agents spanning the full spectrum of sizes, including 2B, 8B, 32B, and 235B-A22B variants. We identify four key challenges to realistic deployment: the lack of native agent-user interaction, the limits of UI-only operation, the absence of a practical deployment architecture, and brittleness in dynamic environments. MAI-UI addresses these issues with a unified methodology: a self-evolving data pipeline that expands the navigation data to include user interaction and MCP tool calls, a native device-cloud collaboration system routes execution by task state, and an online RL framework with advanced optimizations to scale parallel environments and context length. MAI-UI establishes new state-of-the-art across GUI grounding and mobile navigation. On grounding benchmarks, it reaches 73.5% on ScreenSpot-Pro, 91.3% on MMBench GUI L2, 70.9% on OSWorld-G, and 49.2% on UI-Vision, surpassing Gemini-3-Pro and Seed1.8 on ScreenSpot-Pro. On mobile GUI navigation, it sets a new SOTA of 76.7% on AndroidWorld, surpassing UI-Tars-2, Gemini-2.5-Pro and Seed1.8. On MobileWorld, MAI-UI obtains 41.7% success rate, significantly outperforming end-to-end GUI models and competitive with Gemini-3-Pro based agentic frameworks. Our online RL experiments show significant gains from scaling parallel environments from 32 to 512 (+5.2 points) and increasing environment step budget from 15 to 50 (+4.3 points). Finally, the native device-cloud collaboration system improves on-device performance by 33%, reduces cloud model calls by over 40%, and preserves user privacy.",
+      "upvotes": 11,
+      "daily_rank": 3,
+      "published_date": "2025-12-26T14:51:52.000Z",
+      "published_at": "2025-12-26T14:51:52.000Z",
+      "submitted_at": "2025-12-29T00:01:11.405Z",
+      "scraped_at": "2025-12-29T12:42:20.710187",
+      "authors": [
+        "Hanzhang Zhou",
+        "Xu Zhang",
+        "Panrong Tong",
+        "Jianan Zhang",
+        "Liangyu Chen",
+        "Quyu Kong",
+        "Chenglin Cai",
+        "Chen Liu",
+        "Yue Wang",
+        "Jingren Zhou",
+        "Steven Hoi"
+      ],
+      "institutions": [
+        "TongyiLab"
+      ],
+      "organization": "TongyiLab",
+      "organization_short": "AlibabaTongyiLab",
+      "arxiv_id": "2512.22047",
+      "arxiv_url": "https://arxiv.org/abs/2512.22047",
+      "pdf_url": "https://arxiv.org/pdf/2512.22047.pdf",
+      "hf_url": "https://huggingface.co/papers/2512.22047",
+      "huggingface_url": "https://huggingface.co/papers/2512.22047",
+      "github_url": "",
+      "project_url": "",
+      "github_stars": 0,
+      "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2512.22047.png",
+      "media_urls": [],
+      "num_comments": 0,
+      "is_author_participating": false,
+      "comments": [],
+      "submitted_by": "taesiri",
+      "ai_summary": "",
+      "ai_keywords": [],
+      "badges": [
+        "#3 Paper of the day"
+      ],
+      "models_citing": 0,
+      "datasets_citing": 0,
+      "spaces_citing": 0,
+      "collections": [],
+      "analysis": {
+        "motivation": "This work is important because it aims to revolutionize human-computer interaction by addressing key challenges in deploying GUI agents in real-world environments, such as the lack of native agent-user interaction and brittleness in dynamic settings.",
+        "problem_formulation": "The exact problem tackled is the development and realistic deployment of GUI agents that can handle user interaction, dynamic environments, and practical deployment constraints effectively.",
+        "methodology": "The paper presents a unified methodology to address these issues, including a self-evolving data pipeline (which incorporates user interaction and MCP tool calls), a native device-cloud collaboration system (to optimize task execution), and an online RL framework with advanced optimizations (to scale parallel environments and context length).",
+        "results": {
+          "key_findings": [
+            "MAI-UI achieves state-of-the-art performance on multiple GUI grounding and navigation benchmarks.",
+            "Scaling parallel environments from 32 to 512 improves performance by 5.2 points.",
+            "The native device-cloud collaboration system improves on-device performance by 33% and reduces cloud model calls by over 40%."
+          ],
+          "metrics": {
+            "ScreenSpot-Pro": "73.5%",
+            "MMBench GUI L2": "91.3%",
+            "OSWorld-G": "70.9%",
+            "UI-Vision": "49.2%",
+            "AndroidWorld": "76.7%",
+            "MobileWorld": "41.7%"
+          },
+          "datasets": [
+            "ScreenSpot-Pro",
+            "MMBench GUI L2",
+            "OSWorld-G",
+            "UI-Vision",
+            "AndroidWorld",
+            "MobileWorld"
+          ],
+          "baselines": [
+            "Gemini-3-Pro",
+            "Seed1.8",
+            "UI-Tars-2",
+            "Gemini-2.5-Pro"
+          ]
+        },
+        "ablations": "The online RL experiments highlight significant gains from scaling parallel environments (32 to 512) and increasing environment step budget (15 to 50). However, specific failures or negative results are not mentioned.",
+        "related_work": "This work improves upon prior GUI agent frameworks such as Gemini-3-Pro, Seed1.8, UI-Tars-2, and Gemini-2.5-Pro by achieving higher accuracy and success rates on multiple benchmarks.",
+        "training_approach": "self-supervised",
+        "limitations": [
+          "Brittleness in dynamic environments is mentioned as a challenge but it is unclear how fully resolved this issue is.",
+          "Specific details on the scalability to unseen and highly complex environments are not provided."
+        ],
+        "future_work": [
+          "Further exploration of dynamic environment robustness.",
+          "Enhancement of scalability to more diverse task settings."
+        ],
+        "simple_explanation": "This paper introduces a new family of GUI agents, MAI-UI, that can better interact with users and navigate GUIs on mobile and other devices. It uses advanced techniques like data pipelines and reinforcement learning to improve performance and address deployment challenges.",
+        "example": "A user interacts with a mobile application, and the MAI-UI agent seamlessly navigates the interface to perform tasks like booking a ticket, all while adapting to changing screens and preserving user privacy.",
+        "problem_domain": "Reinforcement Learning",
+        "sub_domain": "GUI Navigation and Interaction",
+        "innovation_score": 8,
+        "technical_keywords": [
+          "GUI agents",
+          "real-world centric",
+          "reinforcement learning",
+          "device-cloud collaboration",
+          "self-evolving data pipeline"
+        ],
+        "analysis_type": "abstract",
+        "content_length": 1731
+      },
+      "cluster_id": 3
+    },
+    {
+      "id": "2512.22120",
+      "title": "See Less, See Right: Bi-directional Perceptual Shaping For Multimodal Reasoning",
+      "abstract": "Large vision-language models (VLMs) often benefit from intermediate visual cues, either injected via external tools or generated as latent visual tokens during reasoning, but these mechanisms still overlook fine-grained visual evidence (e.g., polylines in charts), generalize poorly across domains, and incur high inference-time cost. In this paper, we propose Bi-directional Perceptual Shaping (BiPS), which transforms question-conditioned masked views into bidirectional where-to-look signals that shape perception during training. BiPS first applies a KL-consistency constraint between the original image and an evidence-preserving view that keeps only question-relevant regions, encouraging coarse but complete coverage of supporting pixels. It then applies a KL-separation constraint between the original and an evidence-ablated view where critical pixels are masked so the image no longer supports the original answer, discouraging text-only shortcuts (i.e., answering from text alone) and enforcing fine-grained visual reliance. Across eight benchmarks, BiPS boosts Qwen2.5-VL-7B by 8.2% on average and shows strong out-of-domain generalization to unseen datasets and image types.",
+      "summary": "Large vision-language models (VLMs) often benefit from intermediate visual cues, either injected via external tools or generated as latent visual tokens during reasoning, but these mechanisms still overlook fine-grained visual evidence (e.g., polylines in charts), generalize poorly across domains, and incur high inference-time cost. In this paper, we propose Bi-directional Perceptual Shaping (BiPS), which transforms question-conditioned masked views into bidirectional where-to-look signals that shape perception during training. BiPS first applies a KL-consistency constraint between the original image and an evidence-preserving view that keeps only question-relevant regions, encouraging coarse but complete coverage of supporting pixels. It then applies a KL-separation constraint between the original and an evidence-ablated view where critical pixels are masked so the image no longer supports the original answer, discouraging text-only shortcuts (i.e., answering from text alone) and enforcing fine-grained visual reliance. Across eight benchmarks, BiPS boosts Qwen2.5-VL-7B by 8.2% on average and shows strong out-of-domain generalization to unseen datasets and image types.",
+      "upvotes": 6,
+      "daily_rank": 4,
+      "published_date": "2025-12-26T18:59:47.000Z",
+      "published_at": "2025-12-26T18:59:47.000Z",
+      "submitted_at": "2025-12-29T00:26:41.152Z",
+      "scraped_at": "2025-12-29T12:42:20.710193",
+      "authors": [
+        "Shuoshuo Zhang",
+        "Yizhen Zhang",
+        "Jingjing Fu",
+        "Lei Song",
+        "Jiang Bian",
+        "Yujiu Yang",
+        "Rui Wang"
+      ],
+      "institutions": [
+        "Tsinghua IIGroup"
+      ],
+      "organization": "Tsinghua IIGroup",
+      "organization_short": "IIGroup",
+      "arxiv_id": "2512.22120",
+      "arxiv_url": "https://arxiv.org/abs/2512.22120",
+      "pdf_url": "https://arxiv.org/pdf/2512.22120.pdf",
+      "hf_url": "https://huggingface.co/papers/2512.22120",
+      "huggingface_url": "https://huggingface.co/papers/2512.22120",
+      "github_url": "https://github.com/zss02/BiPS",
+      "project_url": "",
+      "github_stars": 3,
+      "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2512.22120.png",
+      "media_urls": [],
+      "num_comments": 1,
+      "is_author_participating": false,
+      "comments": [],
+      "submitted_by": "zss01",
+      "ai_summary": "",
+      "ai_keywords": [],
+      "badges": [],
+      "models_citing": 0,
+      "datasets_citing": 0,
+      "spaces_citing": 0,
+      "collections": [],
+      "analysis": {
+        "motivation": "Large vision-language models (VLMs) often struggle with fine-grained visual reasoning, poor domain generalization, and high computational costs during inference. This work is important because it addresses these limitations by proposing a novel perceptual shaping method to improve multimodal reasoning.",
+        "problem_formulation": "The problem is to enhance multimodal reasoning in large vision-language models by leveraging fine-grained visual evidence, improving generalization across domains, and reducing inference-time costs. Challenges include avoiding text-only shortcuts and ensuring models rely on critical visual evidence.",
+        "methodology": "The paper introduces Bi-directional Perceptual Shaping (BiPS), which uses question-conditioned masking to generate bidirectional 'where-to-look' signals. This involves two key components: (1) a KL-consistency constraint to ensure the model focuses on question-relevant regions while maintaining coarse coverage, and (2) a KL-separation constraint to discourage reliance on textual shortcuts by masking critical visual evidence. These signals are incorporated into the training process to improve visual reasoning.",
+        "results": {
+          "key_findings": [
+            "BiPS improves performance on multimodal reasoning tasks by an average of 8.2% across eight benchmarks.",
+            "BiPS demonstrates strong out-of-domain generalization to unseen datasets and image types.",
+            "The method enforces fine-grained visual reliance and reduces dependency on text-only shortcuts."
+          ],
+          "metrics": {
+            "accuracy": "Not mentioned",
+            "F1": "Not mentioned"
+          },
+          "datasets": [
+            "Not mentioned"
+          ],
+          "baselines": [
+            "Qwen2.5-VL-7B"
+          ]
+        },
+        "ablations": "Not mentioned",
+        "related_work": "The paper builds upon prior work in vision-language models by addressing limitations in fine-grained visual reasoning and domain generalization. It introduces novel bidirectional perceptual shaping mechanisms to improve upon existing methods that rely on either external tools or latent visual tokens.",
+        "training_approach": "supervised",
+        "limitations": [
+          "Specific datasets used for evaluation are not mentioned.",
+          "Exact metrics beyond average improvement are not provided."
+        ],
+        "future_work": [
+          "Exploring the application of BiPS to other model architectures.",
+          "Investigating further reductions in inference-time cost."
+        ],
+        "simple_explanation": "The paper proposes a method called BiPS to train vision-language models to focus on important parts of images based on the question being asked. By masking irrelevant parts and testing the model's ability to rely on the right visual evidence, it improves reasoning and generalization.",
+        "example": "Not applicable",
+        "problem_domain": "Computer Vision",
+        "sub_domain": "Multimodal Reasoning",
+        "innovation_score": 8,
+        "technical_keywords": [
+          "vision-language models",
+          "multimodal reasoning",
+          "perceptual shaping",
+          "fine-grained visual evidence",
+          "domain generalization"
+        ],
+        "analysis_type": "abstract",
+        "content_length": 1187
+      },
+      "cluster_id": 1
+    },
+    {
+      "id": "2512.22118",
+      "title": "ProEdit: Inversion-based Editing From Prompts Done Right",
+      "abstract": "Inversion-based visual editing provides an effective and training-free way to edit an image or a video based on user instructions. Existing methods typically inject source image information during the sampling process to maintain editing consistency. However, this sampling strategy overly relies on source information, which negatively affects the edits in the target image (e.g., failing to change the subject's atributes like pose, number, or color as instructed). In this work, we propose ProEdit to address this issue both in the attention and the latent aspects. In the attention aspect, we introduce KV-mix, which mixes KV features of the source and the target in the edited region, mitigating the influence of the source image on the editing region while maintaining background consistency. In the latent aspect, we propose Latents-Shift, which perturbs the edited region of the source latent, eliminating the influence of the inverted latent on the sampling. Extensive experiments on several image and video editing benchmarks demonstrate that our method achieves SOTA performance. In addition, our design is plug-and-play, which can be seamlessly integrated into existing inversion and editing methods, such as RF-Solver, FireFlow and UniEdit.",
+      "summary": "Inversion-based visual editing provides an effective and training-free way to edit an image or a video based on user instructions. Existing methods typically inject source image information during the sampling process to maintain editing consistency. However, this sampling strategy overly relies on source information, which negatively affects the edits in the target image (e.g., failing to change the subject's atributes like pose, number, or color as instructed). In this work, we propose ProEdit to address this issue both in the attention and the latent aspects. In the attention aspect, we introduce KV-mix, which mixes KV features of the source and the target in the edited region, mitigating the influence of the source image on the editing region while maintaining background consistency. In the latent aspect, we propose Latents-Shift, which perturbs the edited region of the source latent, eliminating the influence of the inverted latent on the sampling. Extensive experiments on several image and video editing benchmarks demonstrate that our method achieves SOTA performance. In addition, our design is plug-and-play, which can be seamlessly integrated into existing inversion and editing methods, such as RF-Solver, FireFlow and UniEdit.",
+      "upvotes": 6,
+      "daily_rank": 5,
+      "published_date": "2025-12-26T18:59:14.000Z",
+      "published_at": "2025-12-26T18:59:14.000Z",
+      "submitted_at": "2025-12-29T00:07:11.474Z",
+      "scraped_at": "2025-12-29T12:42:20.710198",
+      "authors": [
+        "Zhi Ouyang",
+        "Dian Zheng",
+        "Xiao-Ming Wu",
+        "Jian-Jian Jiang",
+        "Kun-Yu Lin",
+        "Jingke Meng",
+        "Wei-Shi Zheng"
+      ],
+      "institutions": [
+        ""
+      ],
+      "organization": "",
+      "organization_short": "",
+      "arxiv_id": "2512.22118",
+      "arxiv_url": "https://arxiv.org/abs/2512.22118",
+      "pdf_url": "https://arxiv.org/pdf/2512.22118.pdf",
+      "hf_url": "https://huggingface.co/papers/2512.22118",
+      "huggingface_url": "https://huggingface.co/papers/2512.22118",
+      "github_url": "https://github.com/iSEE-Laboratory/ProEdit",
+      "project_url": "https://isee-laboratory.github.io/ProEdit/",
+      "github_stars": 0,
+      "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2512.22118.png",
+      "media_urls": [],
+      "num_comments": 1,
+      "is_author_participating": false,
+      "comments": [],
+      "submitted_by": "zhengli1013",
+      "ai_summary": "",
+      "ai_keywords": [],
+      "badges": [],
+      "models_citing": 0,
+      "datasets_citing": 0,
+      "spaces_citing": 0,
+      "collections": [],
+      "analysis": {
+        "motivation": "This work addresses the limitations of inversion-based visual editing methods, which struggle with maintaining a balance between preserving the source image's consistency and allowing substantial edits as per user instructions. This is particularly important for enabling high-quality and flexible image and video editing without requiring additional training.",
+        "problem_formulation": "The paper focuses on the problem of excessive reliance on source image information during the sampling process in inversion-based editing, which hampers the ability to edit key attributes like pose, number, or color in the target image as instructed by the user.",
+        "methodology": "ProEdit introduces two novel components: KV-mix and Latents-Shift. KV-mix involves mixing key-value (KV) features from the source and target images in the edited region, reducing the influence of the source image while maintaining background consistency. Latents-Shift perturbs the edited region of the source latent to eliminate the inverted latent's influence on the sampling process. The approach is plug-and-play and can be integrated into existing methods like RF-Solver, FireFlow, and UniEdit.",
+        "results": {
+          "key_findings": [
+            "ProEdit achieves state-of-the-art (SOTA) performance in image and video editing.",
+            "The proposed KV-mix and Latents-Shift components effectively mitigate the influence of source images on editing regions while preserving background consistency.",
+            "The method is versatile and seamlessly integrates into existing inversion and editing frameworks."
+          ],
+          "metrics": {},
+          "datasets": "Not mentioned",
+          "baselines": [
+            "RF-Solver",
+            "FireFlow",
+            "UniEdit"
+          ]
+        },
+        "ablations": "Not mentioned",
+        "related_work": "The paper builds on inversion-based visual editing methods but addresses their key limitation of over-reliance on source information. It introduces novel components (KV-mix and Latents-Shift) that improve upon existing methods by better balancing editing flexibility and consistency.",
+        "training_approach": "Not applicable (method is training-free)",
+        "limitations": [
+          "Specific limitations are not mentioned in the abstract, but the method might still face challenges in extremely complex editing tasks or scenarios with significant occlusions."
+        ],
+        "future_work": [
+          "Potential extension to handle even more complex edits.",
+          "Exploration of further integration with other editing frameworks."
+        ],
+        "simple_explanation": "The paper proposes a method called ProEdit to improve how images and videos are edited based on user instructions. It reduces over-reliance on the original image, allowing more flexible edits while still preserving the background.",
+        "example": "Not applicable",
+        "problem_domain": "Computer Vision",
+        "sub_domain": "Image and Video Editing",
+        "innovation_score": 7,
+        "technical_keywords": [
+          "inversion-based editing",
+          "KV-mix",
+          "Latents-Shift",
+          "image editing",
+          "video editing"
+        ],
+        "analysis_type": "abstract",
+        "content_length": 1253
+      },
+      "cluster_id": 2
+    },
+    {
+      "id": "2512.21859",
+      "title": "TimeBill: Time-Budgeted Inference for Large Language Models",
+      "abstract": "Large Language Models (LLMs) are increasingly deployed in time-critical systems, such as robotics, autonomous driving, embodied intelligence, and industrial automation, where generating accurate responses within a given time budget is crucial for decision-making, control, or safety-critical tasks. However, the auto-regressive generation process of LLMs makes it challenging to model and estimate the end-to-end execution time. Furthermore, existing efficient inference methods based on a fixed key-value (KV) cache eviction ratio struggle to adapt to varying tasks with diverse time budgets, where an improper eviction ratio may lead to incomplete inference or a drop in response performance. In this paper, we propose TimeBill, a novel time-budgeted inference framework for LLMs that balances the inference efficiency and response performance. To be more specific, we propose a fine-grained response length predictor (RLP) and an execution time estimator (ETE) to accurately predict the end-to-end execution time of LLMs. Following this, we develop a time-budgeted efficient inference approach that adaptively adjusts the KV cache eviction ratio based on execution time prediction and the given time budget. Finally, through extensive experiments, we demonstrate the advantages of TimeBill in improving task completion rate and maintaining response performance under various overrun strategies.",
+      "summary": "Large Language Models (LLMs) are increasingly deployed in time-critical systems, such as robotics, autonomous driving, embodied intelligence, and industrial automation, where generating accurate responses within a given time budget is crucial for decision-making, control, or safety-critical tasks. However, the auto-regressive generation process of LLMs makes it challenging to model and estimate the end-to-end execution time. Furthermore, existing efficient inference methods based on a fixed key-value (KV) cache eviction ratio struggle to adapt to varying tasks with diverse time budgets, where an improper eviction ratio may lead to incomplete inference or a drop in response performance. In this paper, we propose TimeBill, a novel time-budgeted inference framework for LLMs that balances the inference efficiency and response performance. To be more specific, we propose a fine-grained response length predictor (RLP) and an execution time estimator (ETE) to accurately predict the end-to-end execution time of LLMs. Following this, we develop a time-budgeted efficient inference approach that adaptively adjusts the KV cache eviction ratio based on execution time prediction and the given time budget. Finally, through extensive experiments, we demonstrate the advantages of TimeBill in improving task completion rate and maintaining response performance under various overrun strategies.",
+      "upvotes": 4,
+      "daily_rank": 6,
+      "published_date": "2025-12-26T04:49:35.000Z",
+      "published_at": "2025-12-26T04:49:35.000Z",
+      "submitted_at": "2025-12-29T01:09:22.323Z",
+      "scraped_at": "2025-12-29T12:42:20.710202",
+      "authors": [
+        "Qi Fan",
+        "An Zou",
+        "Yehan Ma"
+      ],
+      "institutions": [
+        ""
+      ],
+      "organization": "",
+      "organization_short": "",
+      "arxiv_id": "2512.21859",
+      "arxiv_url": "https://arxiv.org/abs/2512.21859",
+      "pdf_url": "https://arxiv.org/pdf/2512.21859.pdf",
+      "hf_url": "https://huggingface.co/papers/2512.21859",
+      "huggingface_url": "https://huggingface.co/papers/2512.21859",
+      "github_url": "",
+      "project_url": "",
+      "github_stars": 0,
+      "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2512.21859.png",
+      "media_urls": [],
+      "num_comments": 2,
+      "is_author_participating": false,
+      "comments": [],
+      "submitted_by": "fanqiNO1",
+      "ai_summary": "",
+      "ai_keywords": [],
+      "badges": [],
+      "models_citing": 0,
+      "datasets_citing": 0,
+      "spaces_citing": 0,
+      "collections": [],
+      "analysis": {
+        "motivation": "Large Language Models (LLMs) are increasingly deployed in time-critical systems such as robotics and industrial automation. These systems require accurate responses within strict time budgets to ensure decision-making and safety-critical operations. The work addresses inefficiencies in existing inference methods, which fail to adapt to diverse tasks and time constraints.",
+        "problem_formulation": "The paper aims to address the challenge of balancing inference efficiency and response performance in time-critical applications of LLMs. Specific issues include the difficulty of modeling end-to-end execution time due to the auto-regressive generation process and the limitations of fixed KV cache eviction ratios, which may lead to incomplete inference or degraded response quality.",
+        "methodology": "The proposed solution, TimeBill, integrates a fine-grained response length predictor (RLP) and an execution time estimator (ETE) to accurately predict execution time for LLMs. It adapts the KV cache eviction ratio dynamically based on predicted execution time and the given time budget, ensuring efficient inference without compromising response quality. The approach is validated through extensive experiments to demonstrate its effectiveness under varying time budgets and overrun strategies.",
+        "results": {
+          "key_findings": [
+            "Improved task completion rate under strict time budgets.",
+            "Maintained response performance compared to existing methods.",
+            "Adaptive KV cache eviction enhances inference efficiency."
+          ],
+          "metrics": "Not mentioned",
+          "datasets": "Not mentioned",
+          "baselines": "Not mentioned"
+        },
+        "ablations": "Not mentioned",
+        "related_work": "The paper improves on prior efficient inference methods by introducing adaptive strategies for KV cache eviction, which better handle diverse tasks and time constraints. Specific prior methods are not mentioned.",
+        "training_approach": "Not mentioned",
+        "limitations": [
+          "The framework may require extensive tuning for specific applications.",
+          "The response length predictor and execution time estimator may not generalize across all LLM architectures."
+        ],
+        "future_work": [
+          "Exploring generalization of the framework across different LLM architectures.",
+          "Extending the approach to handle even stricter time budgets in real-time applications."
+        ],
+        "simple_explanation": "TimeBill is a framework that helps large language models make accurate predictions within a strict time limit. It uses tools to estimate how long the model will take and adjusts settings to ensure efficient and reliable performance.",
+        "example": "Not applicable",
+        "problem_domain": "Natural Language Processing",
+        "sub_domain": "Efficient Inference for Time-Critical Applications",
+        "innovation_score": 7,
+        "technical_keywords": [
+          "time-budgeted inference",
+          "large language models",
+          "KV cache eviction",
+          "response length prediction",
+          "execution time estimation"
+        ],
+        "analysis_type": "abstract",
+        "content_length": 1397
+      },
+      "cluster_id": 0
+    },
+    {
+      "id": "2512.21675",
+      "title": "UniPercept: Towards Unified Perceptual-Level Image Understanding across Aesthetics, Quality, Structure, and Texture",
+      "abstract": "Multimodal large language models (MLLMs) have achieved remarkable progress in visual understanding tasks such as visual grounding, segmentation, and captioning. However, their ability to perceive perceptual-level image features remains limited. In this work, we present UniPercept-Bench, a unified framework for perceptual-level image understanding across three key domains: Aesthetics, Quality, Structure and Texture. We establish a hierarchical definition system and construct large-scale datasets to evaluate perceptual-level image understanding. Based on this foundation, we develop a strong baseline UniPercept trained via Domain-Adaptive Pre-Training and Task-Aligned RL, enabling robust generalization across both Visual Rating (VR) and Visual Question Answering (VQA) tasks. UniPercept outperforms existing MLLMs on perceptual-level image understanding and can serve as a plug-and-play reward model for text-to-image generation. This work defines Perceptual-Level Image Understanding in the era of MLLMs and, through the introduction of a comprehensive benchmark together with a strong baseline, provides a solid foundation for advancing perceptual-level multimodal image understanding.",
+      "summary": "Multimodal large language models (MLLMs) have achieved remarkable progress in visual understanding tasks such as visual grounding, segmentation, and captioning. However, their ability to perceive perceptual-level image features remains limited. In this work, we present UniPercept-Bench, a unified framework for perceptual-level image understanding across three key domains: Aesthetics, Quality, Structure and Texture. We establish a hierarchical definition system and construct large-scale datasets to evaluate perceptual-level image understanding. Based on this foundation, we develop a strong baseline UniPercept trained via Domain-Adaptive Pre-Training and Task-Aligned RL, enabling robust generalization across both Visual Rating (VR) and Visual Question Answering (VQA) tasks. UniPercept outperforms existing MLLMs on perceptual-level image understanding and can serve as a plug-and-play reward model for text-to-image generation. This work defines Perceptual-Level Image Understanding in the era of MLLMs and, through the introduction of a comprehensive benchmark together with a strong baseline, provides a solid foundation for advancing perceptual-level multimodal image understanding.",
+      "upvotes": 4,
+      "daily_rank": 7,
+      "published_date": "2025-12-25T13:35:52.000Z",
+      "published_at": "2025-12-25T13:35:52.000Z",
+      "submitted_at": "2025-12-29T00:40:27.598Z",
+      "scraped_at": "2025-12-29T12:42:20.710207",
+      "authors": [
+        "Shuo Cao",
+        "Jiayang Li",
+        "Xiaohui Li",
+        "Yuandong Pu",
+        "Kaiwen Zhu",
+        "Yuanting Gao",
+        "Siqi Luo",
+        "Yi Xin",
+        "Qi Qin",
+        "Yu Zhou",
+        "Xiangyu Chen",
+        "Wenlong Zhang",
+        "Bin Fu",
+        "Yu Qiao",
+        "Yihao Liu"
+      ],
+      "institutions": [
+        ""
+      ],
+      "organization": "",
+      "organization_short": "",
+      "arxiv_id": "2512.21675",
+      "arxiv_url": "https://arxiv.org/abs/2512.21675",
+      "pdf_url": "https://arxiv.org/pdf/2512.21675.pdf",
+      "hf_url": "https://huggingface.co/papers/2512.21675",
+      "huggingface_url": "https://huggingface.co/papers/2512.21675",
+      "github_url": "https://github.com/thunderbolt215/UniPercept",
+      "project_url": "https://thunderbolt215.github.io/Unipercept-project/",
+      "github_stars": 4,
+      "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2512.21675.png",
+      "media_urls": [],
+      "num_comments": 1,
+      "is_author_participating": false,
+      "comments": [],
+      "submitted_by": "Andrew613",
+      "ai_summary": "",
+      "ai_keywords": [],
+      "badges": [],
+      "models_citing": 0,
+      "datasets_citing": 0,
+      "spaces_citing": 0,
+      "collections": [],
+      "analysis": {
+        "motivation": "This work addresses the limitations of multimodal large language models (MLLMs) in perceptual-level image understanding, which includes image features related to aesthetics, quality, structure, and texture. Improving this aspect is crucial for tasks such as visual rating, visual question answering, and text-to-image generation.",
+        "problem_formulation": "The paper aims to define and tackle perceptual-level image understanding in MLLMs across aesthetics, quality, structure, and texture domains. Challenges include robust generalization across tasks and establishing benchmarks for evaluation.",
+        "methodology": "The authors present UniPercept-Bench, a hierarchical definition system and large-scale datasets for perceptual-level image understanding. They introduce UniPercept, a baseline model trained using Domain-Adaptive Pre-Training and Task-Aligned Reinforcement Learning (RL) for improved generalization across Visual Rating (VR) and Visual Question Answering (VQA) tasks.",
+        "results": {
+          "key_findings": [
+            "UniPercept achieves superior performance compared to existing MLLMs on perceptual-level image understanding.",
+            "It is effective as a plug-and-play reward model for text-to-image generation.",
+            "The work establishes a comprehensive benchmark for perceptual-level multimodal image understanding."
+          ],
+          "metrics": "Not mentioned",
+          "datasets": "Not mentioned",
+          "baselines": "Not mentioned"
+        },
+        "ablations": "Not mentioned",
+        "related_work": "The paper builds upon advancements in MLLMs for visual understanding tasks, such as visual grounding, segmentation, and captioning, while addressing their limitations in perceptual-level features. Specific prior works or methods are not mentioned.",
+        "training_approach": "Domain-Adaptive Pre-Training and Task-Aligned Reinforcement Learning",
+        "limitations": [
+          "The datasets and metrics used for evaluation are not explicitly mentioned.",
+          "The performance benchmarks compared to other models lack detailed metrics."
+        ],
+        "future_work": [
+          "Expanding the benchmark to cover additional perceptual-level domains or tasks.",
+          "Improving the scalability and generalization of UniPercept for broader applications."
+        ],
+        "simple_explanation": "UniPercept introduces a new framework to better understand perceptual-level features like aesthetics and image quality, which are often missed by existing multimodal models. It provides benchmarks and a strong baseline model for tasks like rating images and answering visual questions.",
+        "example": "Not applicable",
+        "problem_domain": "Computer Vision",
+        "sub_domain": "Perceptual Image Understanding",
+        "innovation_score": 7,
+        "technical_keywords": [
+          "perceptual-level image understanding",
+          "multimodal large language models",
+          "visual rating",
+          "reinforcement learning",
+          "domain-adaptive pre-training"
+        ],
+        "analysis_type": "abstract",
+        "content_length": 1194
+      },
+      "cluster_id": 1
+    },
+    {
+      "id": "2512.21507",
+      "title": "SVBench: Evaluation of Video Generation Models on Social Reasoning",
+      "abstract": "Recent text-to-video generation models exhibit remarkable progress in visual realism, motion fidelity, and text-video alignment, yet they remain fundamentally limited in their ability to generate socially coherent behavior. Unlike humans, who effortlessly infer intentions, beliefs, emotions, and social norms from brief visual cues, current models tend to render literal scenes without capturing the underlying causal or psychological logic. To systematically evaluate this gap, we introduce the first benchmark for social reasoning in video generation. Grounded in findings from developmental and social psychology, our benchmark organizes thirty classic social cognition paradigms into seven core dimensions, including mental-state inference, goal-directed action, joint attention, social coordination, prosocial behavior, social norms, and multi-agent strategy. To operationalize these paradigms, we develop a fully training-free agent-based pipeline that (i) distills the reasoning mechanism of each experiment, (ii) synthesizes diverse video-ready scenarios, (iii) enforces conceptual neutrality and difficulty control through cue-based critique, and (iv) evaluates generated videos using a high-capacity VLM judge across five interpretable dimensions of social reasoning. Using this framework, we conduct the first large-scale study across seven state-of-the-art video generation systems. Our results reveal substantial performance gaps: while modern models excel in surface-level plausibility, they systematically fail in intention recognition, belief reasoning, joint attention, and prosocial inference.",
+      "summary": "Recent text-to-video generation models exhibit remarkable progress in visual realism, motion fidelity, and text-video alignment, yet they remain fundamentally limited in their ability to generate socially coherent behavior. Unlike humans, who effortlessly infer intentions, beliefs, emotions, and social norms from brief visual cues, current models tend to render literal scenes without capturing the underlying causal or psychological logic. To systematically evaluate this gap, we introduce the first benchmark for social reasoning in video generation. Grounded in findings from developmental and social psychology, our benchmark organizes thirty classic social cognition paradigms into seven core dimensions, including mental-state inference, goal-directed action, joint attention, social coordination, prosocial behavior, social norms, and multi-agent strategy. To operationalize these paradigms, we develop a fully training-free agent-based pipeline that (i) distills the reasoning mechanism of each experiment, (ii) synthesizes diverse video-ready scenarios, (iii) enforces conceptual neutrality and difficulty control through cue-based critique, and (iv) evaluates generated videos using a high-capacity VLM judge across five interpretable dimensions of social reasoning. Using this framework, we conduct the first large-scale study across seven state-of-the-art video generation systems. Our results reveal substantial performance gaps: while modern models excel in surface-level plausibility, they systematically fail in intention recognition, belief reasoning, joint attention, and prosocial inference.",
+      "upvotes": 4,
+      "daily_rank": 8,
+      "published_date": "2025-12-25T04:44:59.000Z",
+      "published_at": "2025-12-25T04:44:59.000Z",
+      "submitted_at": "2025-12-29T00:01:52.656Z",
+      "scraped_at": "2025-12-29T12:42:20.710216",
+      "authors": [
+        "Wenshuo Peng",
+        "Gongxuan Wang",
+        "Tianmeng Yang",
+        "Chuanhao Li",
+        "Xiaojie Xu",
+        "Hui He",
+        "Kaipeng Zhang"
+      ],
+      "institutions": [
+        ""
+      ],
+      "organization": "",
+      "organization_short": "",
+      "arxiv_id": "2512.21507",
+      "arxiv_url": "https://arxiv.org/abs/2512.21507",
+      "pdf_url": "https://arxiv.org/pdf/2512.21507.pdf",
+      "hf_url": "https://huggingface.co/papers/2512.21507",
+      "huggingface_url": "https://huggingface.co/papers/2512.21507",
+      "github_url": "https://github.com/Gloria2tt/SVBench-Evaluation",
+      "project_url": "",
+      "github_stars": 1,
+      "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2512.21507.png",
+      "media_urls": [],
+      "num_comments": 1,
+      "is_author_participating": false,
+      "comments": [],
+      "submitted_by": "taesiri",
+      "ai_summary": "",
+      "ai_keywords": [],
+      "badges": [],
+      "models_citing": 0,
+      "datasets_citing": 0,
+      "spaces_citing": 0,
+      "collections": [],
+      "analysis": {
+        "motivation": "This work is important because it addresses a critical limitation in current text-to-video generation models: their inability to generate socially coherent behavior. While these models excel at visual realism and motion fidelity, they fail to reflect the underlying causal and psychological logic necessary for capturing human-like social reasoning.",
+        "problem_formulation": "The exact problem is the inability of video generation models to infer and represent social reasoning dimensions such as intentions, beliefs, emotions, and adherence to social norms in generated videos. Challenges include the lack of benchmarks for systematically evaluating social reasoning capabilities and the difficulty in operationalizing abstract social paradigms in a generative setting.",
+        "methodology": "The paper introduces 'SVBench', a benchmark designed to evaluate social reasoning in video generation. This benchmark incorporates thirty classic social cognition paradigms organized into seven core dimensions, including mental-state inference, goal-directed action, and social norms. The authors develop an agent-based pipeline that synthesizes video-ready scenarios, enforces difficulty control through cue-based critiques, and evaluates videos using a VLM (Vision-Language Model) judge across five interpretable dimensions of social reasoning. The study evaluates seven state-of-the-art video generation models using this framework.",
+        "results": {
+          "key_findings": [
+            "Modern video generation models excel in surface-level plausibility.",
+            "These models fail systematically in intention recognition, belief reasoning, joint attention, and prosocial inference.",
+            "There is a substantial performance gap in generating socially coherent behavior."
+          ],
+          "metrics": {
+            "accuracy": "Not mentioned",
+            "F1": "Not mentioned"
+          },
+          "datasets": [
+            "Not mentioned"
+          ],
+          "baselines": [
+            "Seven state-of-the-art video generation systems"
+          ]
+        },
+        "ablations": "Not mentioned",
+        "related_work": "This work improves on prior video generation efforts by introducing a novel benchmark focused on social reasoning, an aspect largely overlooked in earlier studies. It builds on findings from developmental and social psychology to assess generative models in ways that were not previously explored.",
+        "training_approach": "Not mentioned",
+        "limitations": [
+          "The benchmark evaluates models using a high-capacity VLM judge, which may introduce biases related to the VLM's own limitations.",
+          "The study does not explore how to improve model performance on social reasoning tasks."
+        ],
+        "future_work": [
+          "Developing models specifically designed to handle social reasoning dimensions.",
+          "Extending the benchmark to include more complex multi-agent interactions and real-world scenarios."
+        ],
+        "simple_explanation": "The paper introduces a benchmark to evaluate how well video generation models can understand and depict social reasoning, like inferring intentions or adhering to social norms. Current models can create realistic-looking videos but fail to capture deeper social behaviors.",
+        "example": "Not applicable",
+        "problem_domain": "Computer Vision",
+        "sub_domain": "Video Generation",
+        "innovation_score": 8,
+        "technical_keywords": [
+          "social reasoning",
+          "video generation",
+          "text-to-video",
+          "agent-based pipeline",
+          "Vision-Language Model"
+        ],
+        "analysis_type": "abstract",
+        "content_length": 1612
+      },
+      "cluster_id": 2
+    },
+    {
+      "id": "2512.21643",
+      "title": "Omni-Weather: Unified Multimodal Foundation Model for Weather Generation and Understanding",
+      "abstract": "Weather modeling requires both accurate prediction and mechanistic interpretation, yet existing methods treat these goals in isolation, separating generation from understanding. To address this gap, we present Omni-Weather, the first multimodal foundation model that unifies weather generation and understanding within a single architecture. Omni-Weather integrates a radar encoder for weather generation tasks, followed by unified processing using a shared self-attention mechanism. Moreover, we construct a Chain-of-Thought dataset for causal reasoning in weather generation, enabling interpretable outputs and improved perceptual quality. Extensive experiments show Omni-Weather achieves state-of-the-art performance in both weather generation and understanding. Our findings further indicate that generative and understanding tasks in the weather domain can mutually enhance each other. Omni-Weather also demonstrates the feasibility and value of unifying weather generation and understanding.",
+      "summary": "Weather modeling requires both accurate prediction and mechanistic interpretation, yet existing methods treat these goals in isolation, separating generation from understanding. To address this gap, we present Omni-Weather, the first multimodal foundation model that unifies weather generation and understanding within a single architecture. Omni-Weather integrates a radar encoder for weather generation tasks, followed by unified processing using a shared self-attention mechanism. Moreover, we construct a Chain-of-Thought dataset for causal reasoning in weather generation, enabling interpretable outputs and improved perceptual quality. Extensive experiments show Omni-Weather achieves state-of-the-art performance in both weather generation and understanding. Our findings further indicate that generative and understanding tasks in the weather domain can mutually enhance each other. Omni-Weather also demonstrates the feasibility and value of unifying weather generation and understanding.",
+      "upvotes": 3,
+      "daily_rank": 9,
+      "published_date": "2025-12-25T12:08:09.000Z",
+      "published_at": "2025-12-25T12:08:09.000Z",
+      "submitted_at": "2025-12-29T03:26:08.562Z",
+      "scraped_at": "2025-12-29T12:42:20.710223",
+      "authors": [
+        "Zhiwang Zhou",
+        "Yuandong Pu",
+        "Xuming He",
+        "Yidi Liu",
+        "Yixin Chen",
+        "Junchao Gong",
+        "Xiang Zhuang",
+        "Wanghan Xu",
+        "Qinglong Cao",
+        "Shixiang Tang",
+        "Yihao Liu",
+        "Wenlong Zhang",
+        "Lei Bai"
+      ],
+      "institutions": [
+        ""
+      ],
+      "organization": "",
+      "organization_short": "",
+      "arxiv_id": "2512.21643",
+      "arxiv_url": "https://arxiv.org/abs/2512.21643",
+      "pdf_url": "https://arxiv.org/pdf/2512.21643.pdf",
+      "hf_url": "https://huggingface.co/papers/2512.21643",
+      "huggingface_url": "https://huggingface.co/papers/2512.21643",
+      "github_url": "",
+      "project_url": "",
+      "github_stars": 0,
+      "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2512.21643.png",
+      "media_urls": [],
+      "num_comments": 1,
+      "is_author_participating": false,
+      "comments": [],
+      "submitted_by": "Andrew613",
+      "ai_summary": "Omni-Weather is a multimodal foundation model that integrates weather generation and understanding using a shared self-attention mechanism and a Chain-of-Thought dataset to enable interpretable, high-quality outputs.",
+      "ai_keywords": [
+        "multimodal foundation model",
+        "radar encoder",
+        "shared self-attention mechanism",
+        "Chain-of-Thought dataset"
+      ],
+      "badges": [],
+      "models_citing": 0,
+      "datasets_citing": 0,
+      "spaces_citing": 0,
+      "collections": [],
+      "analysis": {
+        "motivation": "This work is important as it aims to bridge the gap between weather generation and understanding, which are traditionally treated as separate tasks. Accurate weather modeling requires both precise predictions and explanations of the underlying mechanisms, which this unified approach seeks to address.",
+        "problem_formulation": "The problem is to unify weather generation and understanding into a single framework to mutually enhance their performance and provide interpretable outputs. Challenges include integrating multimodal inputs like radar data and addressing the lack of causal reasoning datasets for weather modeling.",
+        "methodology": "The paper introduces Omni-Weather, a multimodal foundation model that employs a radar encoder for weather generation tasks and integrates a shared self-attention mechanism for unified processing. A Chain-of-Thought dataset is constructed to enable causal reasoning and improve interpretability and perceptual quality in weather outputs.",
+        "results": {
+          "key_findings": [
+            "Omni-Weather achieves state-of-the-art performance in both weather generation and understanding.",
+            "Generative and understanding tasks in the weather domain can mutually enhance each other.",
+            "Unifying weather generation and understanding is both feasible and valuable."
+          ],
+          "metrics": "Not mentioned",
+          "datasets": [
+            "Chain-of-Thought dataset"
+          ],
+          "baselines": "Not mentioned"
+        },
+        "ablations": "Not mentioned",
+        "related_work": "This work improves on previous methods by unifying weather generation and understanding, which were previously treated in isolation. Specific prior papers or methods are not mentioned in the abstract.",
+        "training_approach": "Not mentioned",
+        "limitations": [
+          "Not mentioned"
+        ],
+        "future_work": [
+          "Not mentioned"
+        ],
+        "simple_explanation": "The paper proposes a new model, Omni-Weather, that combines weather prediction and understanding into one system. This approach makes weather predictions more accurate and interpretable by allowing the tasks to improve each other.",
+        "example": "Not applicable",
+        "problem_domain": "Weather modeling",
+        "sub_domain": "Multimodal weather prediction and understanding",
+        "innovation_score": 8,
+        "technical_keywords": [
+          "weather generation",
+          "causal reasoning",
+          "multimodal model",
+          "self-attention",
+          "radar encoder"
+        ],
+        "analysis_type": "abstract",
+        "content_length": 997
+      },
+      "cluster_id": 4
+    },
+    {
+      "id": "2512.21919",
+      "title": "SWE-RM: Execution-free Feedback For Software Engineering Agents",
+      "abstract": "Execution-based feedback like unit testing is widely used in the development of coding agents through test-time scaling (TTS) and reinforcement learning (RL). This paradigm requires scalable and reliable collection of unit test cases to provide accurate feedback, and the resulting feedback is often sparse and cannot effectively distinguish between trajectories that are both successful or both unsuccessful. In contrast, execution-free feedback from reward models can provide more fine-grained signals without depending on unit test cases. Despite this potential, execution-free feedback for realistic software engineering (SWE) agents remains underexplored. Aiming to develop versatile reward models that are effective across TTS and RL, however, we observe that two verifiers with nearly identical TTS performance can nevertheless yield very different results in RL. Intuitively, TTS primarily reflects the model's ability to select the best trajectory, but this ability does not necessarily generalize to RL. To address this limitation, we identify two additional aspects that are crucial for RL training: classification accuracy and calibration. We then conduct comprehensive controlled experiments to investigate how to train a robust reward model that performs well across these metrics. In particular, we analyze the impact of various factors such as training data scale, policy mixtures, and data source composition. Guided by these investigations, we introduce SWE-RM, an accurate and robust reward model adopting a mixture-of-experts architecture with 30B total parameters and 3B activated during inference. SWE-RM substantially improves SWE agents on both TTS and RL performance. For example, it increases the accuracy of Qwen3-Coder-Flash from 51.6% to 62.0%, and Qwen3-Coder-Max from 67.0% to 74.6% on SWE-Bench Verified using TTS, achieving new state-of-the-art performance among open-source models.",
+      "summary": "Execution-based feedback like unit testing is widely used in the development of coding agents through test-time scaling (TTS) and reinforcement learning (RL). This paradigm requires scalable and reliable collection of unit test cases to provide accurate feedback, and the resulting feedback is often sparse and cannot effectively distinguish between trajectories that are both successful or both unsuccessful. In contrast, execution-free feedback from reward models can provide more fine-grained signals without depending on unit test cases. Despite this potential, execution-free feedback for realistic software engineering (SWE) agents remains underexplored. Aiming to develop versatile reward models that are effective across TTS and RL, however, we observe that two verifiers with nearly identical TTS performance can nevertheless yield very different results in RL. Intuitively, TTS primarily reflects the model's ability to select the best trajectory, but this ability does not necessarily generalize to RL. To address this limitation, we identify two additional aspects that are crucial for RL training: classification accuracy and calibration. We then conduct comprehensive controlled experiments to investigate how to train a robust reward model that performs well across these metrics. In particular, we analyze the impact of various factors such as training data scale, policy mixtures, and data source composition. Guided by these investigations, we introduce SWE-RM, an accurate and robust reward model adopting a mixture-of-experts architecture with 30B total parameters and 3B activated during inference. SWE-RM substantially improves SWE agents on both TTS and RL performance. For example, it increases the accuracy of Qwen3-Coder-Flash from 51.6% to 62.0%, and Qwen3-Coder-Max from 67.0% to 74.6% on SWE-Bench Verified using TTS, achieving new state-of-the-art performance among open-source models.",
+      "upvotes": 2,
+      "daily_rank": 10,
+      "published_date": "2025-12-26T08:26:18.000Z",
+      "published_at": "2025-12-26T08:26:18.000Z",
+      "submitted_at": "2025-12-29T00:00:24.492Z",
+      "scraped_at": "2025-12-29T12:42:20.710229",
+      "authors": [
+        "KaShun Shum",
+        "Binyuan Hui",
+        "Jiawei Chen",
+        "Lei Zhang",
+        "X. W.",
+        "Jiaxi Yang",
+        "Yuzhen Huang",
+        "Junyang Lin",
+        "Junxian He"
+      ],
+      "institutions": [
+        ""
+      ],
+      "organization": "",
+      "organization_short": "",
+      "arxiv_id": "2512.21919",
+      "arxiv_url": "https://arxiv.org/abs/2512.21919",
+      "pdf_url": "https://arxiv.org/pdf/2512.21919.pdf",
+      "hf_url": "https://huggingface.co/papers/2512.21919",
+      "huggingface_url": "https://huggingface.co/papers/2512.21919",
+      "github_url": "",
+      "project_url": "",
+      "github_stars": 0,
+      "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2512.21919.png",
+      "media_urls": [],
+      "num_comments": 0,
+      "is_author_participating": false,
+      "comments": [],
+      "submitted_by": "taesiri",
+      "ai_summary": "",
+      "ai_keywords": [],
+      "badges": [],
+      "models_citing": 0,
+      "datasets_citing": 0,
+      "spaces_citing": 0,
+      "collections": [],
+      "analysis": {
+        "motivation": "This work is important because it addresses the limitations of execution-based feedback, such as unit testing, in training software engineering (SWE) agents. Execution-based feedback often requires scalable and reliable test cases, but the feedback it provides can be sparse and ineffective at distinguishing between near-successful and unsuccessful trajectories. The paper aims to explore execution-free feedback through reward models, which is an underexplored area for SWE agents.",
+        "problem_formulation": "The problem is that execution-based feedback mechanisms, like unit testing, are limited in their ability to provide fine-grained feedback for training coding agents. Additionally, reward models that perform well in test-time scaling (TTS) do not necessarily generalize well to reinforcement learning (RL). The challenge lies in developing robust reward models that perform well across both TTS and RL by addressing issues such as classification accuracy and calibration.",
+        "methodology": "The paper introduces a reward model called SWE-RM, which uses a mixture-of-experts architecture with 30 billion total parameters, 3 billion of which are activated during inference. The model is trained with a focus on improving classification accuracy and calibration, which are identified as critical factors for RL training in addition to TTS. The authors also conduct controlled experiments to analyze the impact of training data scale, policy mixtures, and data source composition on the reward model's effectiveness.",
+        "results": {
+          "key_findings": [
+            "SWE-RM improves SWE agents' performance on both TTS and RL metrics.",
+            "SWE-RM increases Qwen3-Coder-Flash's accuracy from 51.6% to 62.0% on SWE-Bench Verified using TTS.",
+            "SWE-RM increases Qwen3-Coder-Max's accuracy from 67.0% to 74.6% on SWE-Bench Verified using TTS, achieving new state-of-the-art performance among open-source models."
+          ],
+          "metrics": {
+            "accuracy": "74.6% (Qwen3-Coder-Max on SWE-Bench Verified using TTS)"
+          },
+          "datasets": [
+            "SWE-Bench Verified"
+          ],
+          "baselines": [
+            "Qwen3-Coder-Flash",
+            "Qwen3-Coder-Max"
+          ]
+        },
+        "ablations": "Not mentioned",
+        "related_work": "The paper highlights that execution-based feedback is commonly used for training coding agents but has limitations in providing fine-grained feedback. It builds on prior work in TTS and RL but improves upon these by introducing execution-free feedback through robust reward models.",
+        "training_approach": "Not mentioned",
+        "limitations": [
+          "The paper does not explicitly address potential scalability challenges or computational requirements of the 30B parameter reward model.",
+          "The generalizability of the findings to other domains beyond SWE agents is not mentioned."
+        ],
+        "future_work": [
+          "Explore the application of execution-free feedback to other domains beyond SWE agents.",
+          "Investigate further optimizations for reward model designs to improve performance across diverse tasks."
+        ],
+        "simple_explanation": "This paper proposes a new reward model, SWE-RM, that helps train coding agents without relying on traditional unit tests. By addressing specific challenges in reinforcement learning, this model improves the accuracy of software engineering agents on coding benchmarks.",
+        "example": "Not applicable",
+        "problem_domain": "Software Engineering",
+        "sub_domain": "Reinforcement Learning for Coding Agents",
+        "innovation_score": 8,
+        "technical_keywords": [
+          "execution-free feedback",
+          "reward models",
+          "reinforcement learning",
+          "test-time scaling",
+          "software engineering agents"
+        ],
+        "analysis_type": "abstract",
+        "content_length": 1915
+      },
+      "cluster_id": 3
+    },
+    {
+      "id": "2512.20292",
+      "title": "SlideTailor: Personalized Presentation Slide Generation for Scientific Papers",
+      "abstract": "Automatic presentation slide generation can greatly streamline content creation. However, since preferences of each user may vary, existing under-specified formulations often lead to suboptimal results that fail to align with individual user needs. We introduce a novel task that conditions paper-to-slides generation on user-specified preferences. We propose a human behavior-inspired agentic framework, SlideTailor, that progressively generates editable slides in a user-aligned manner. Instead of requiring users to write their preferences in detailed textual form, our system only asks for a paper-slides example pair and a visual template - natural and easy-to-provide artifacts that implicitly encode rich user preferences across content and visual style. Despite the implicit and unlabeled nature of these inputs, our framework effectively distills and generalizes the preferences to guide customized slide generation. We also introduce a novel chain-of-speech mechanism to align slide content with planned oral narration. Such a design significantly enhances the quality of generated slides and enables downstream applications like video presentations. To support this new task, we construct a benchmark dataset that captures diverse user preferences, with carefully designed interpretable metrics for robust evaluation. Extensive experiments demonstrate the effectiveness of our framework.",
+      "summary": "Automatic presentation slide generation can greatly streamline content creation. However, since preferences of each user may vary, existing under-specified formulations often lead to suboptimal results that fail to align with individual user needs. We introduce a novel task that conditions paper-to-slides generation on user-specified preferences. We propose a human behavior-inspired agentic framework, SlideTailor, that progressively generates editable slides in a user-aligned manner. Instead of requiring users to write their preferences in detailed textual form, our system only asks for a paper-slides example pair and a visual template - natural and easy-to-provide artifacts that implicitly encode rich user preferences across content and visual style. Despite the implicit and unlabeled nature of these inputs, our framework effectively distills and generalizes the preferences to guide customized slide generation. We also introduce a novel chain-of-speech mechanism to align slide content with planned oral narration. Such a design significantly enhances the quality of generated slides and enables downstream applications like video presentations. To support this new task, we construct a benchmark dataset that captures diverse user preferences, with carefully designed interpretable metrics for robust evaluation. Extensive experiments demonstrate the effectiveness of our framework.",
+      "upvotes": 2,
+      "daily_rank": 11,
+      "published_date": "2025-12-23T12:01:18.000Z",
+      "published_at": "2025-12-23T12:01:18.000Z",
+      "submitted_at": "2025-12-29T03:17:11.148Z",
+      "scraped_at": "2025-12-29T12:42:20.710233",
+      "authors": [
+        "Wenzheng Zeng",
+        "Mingyu Ouyang",
+        "Langyuan Cui",
+        "Hwee Tou Ng"
+      ],
+      "institutions": [
+        "National University of Singapore"
+      ],
+      "organization": "National University of Singapore",
+      "organization_short": "NationalUniversityofSingapore",
+      "arxiv_id": "2512.20292",
+      "arxiv_url": "https://arxiv.org/abs/2512.20292",
+      "pdf_url": "https://arxiv.org/pdf/2512.20292.pdf",
+      "hf_url": "https://huggingface.co/papers/2512.20292",
+      "huggingface_url": "https://huggingface.co/papers/2512.20292",
+      "github_url": "https://github.com/nusnlp/SlideTailor",
+      "project_url": "https://github.com/nusnlp/SlideTailor",
+      "github_stars": 11,
+      "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2512.20292.png",
+      "media_urls": [
+        "https://cdn-uploads.huggingface.co/production/uploads/670a5c886f31d354bc8c1cd1/CUTbLK_VqiU-HAz43aXMW.png",
+        "https://cdn-uploads.huggingface.co/production/uploads/670a5c886f31d354bc8c1cd1/_MhLMyHauOaa6jnJ_u8qb.png"
+      ],
+      "num_comments": 1,
+      "is_author_participating": false,
+      "comments": [],
+      "submitted_by": "wenzhengzeng",
+      "ai_summary": "SlideTailor, an agentic framework, generates user-aligned slides using implicit preferences from example pairs and visual templates, incorporating a chain-of-speech mechanism for oral narration alignment and a benchmark dataset for evaluation.",
+      "ai_keywords": [
+        "SlideTailor",
+        "agentic framework",
+        "chain-of-speech mechanism",
+        "benchmark dataset",
+        "interpretable metrics"
+      ],
+      "badges": [],
+      "models_citing": 0,
+      "datasets_citing": 0,
+      "spaces_citing": 0,
+      "collections": [],
+      "analysis": {
+        "motivation": "This work is important because it addresses the challenge of generating personalized presentation slides for scientific papers, a task that often results in suboptimal outcomes due to the diverse and under-specified preferences of users. By enabling user-aligned, automated slide generation, it streamlines content creation in academia and professional settings.",
+        "problem_formulation": "The exact problem is to generate presentation slides from scientific papers in a way that aligns with user-specific preferences. Challenges include capturing implicit and varied user preferences and ensuring slide content aligns with potential oral narration.",
+        "methodology": "The paper introduces SlideTailor, a framework inspired by human behavior, which progressively generates editable slides tailored to user preferences. Instead of requiring detailed textual input, the system uses a paper-slides example pair and a visual template to implicitly encode user preferences. The framework incorporates a 'chain-of-speech' mechanism to align slide content with planned oral narration. A benchmark dataset is constructed for this task, and interpretable metrics are designed for evaluation.",
+        "results": {
+          "key_findings": [
+            "SlideTailor effectively generalizes user preferences to guide personalized slide generation.",
+            "The 'chain-of-speech' mechanism significantly enhances the quality of generated slides.",
+            "SlideTailor supports downstream applications like video presentations."
+          ],
+          "metrics": "Not mentioned",
+          "datasets": "Not mentioned",
+          "baselines": "Not mentioned"
+        },
+        "ablations": "Not mentioned",
+        "related_work": "The paper improves upon previous approaches by introducing user-specific conditioning via implicit preferences and a novel 'chain-of-speech' mechanism, which are not commonly addressed in existing methods.",
+        "training_approach": "Not mentioned",
+        "limitations": [
+          "The system requires a paper-slides example pair and a visual template, which may not always be available.",
+          "The approach may have limitations in explicitly capturing highly detailed or nuanced user preferences."
+        ],
+        "future_work": [
+          "Exploring methods to infer user preferences without requiring a paper-slides example pair.",
+          "Improving the adaptability of the framework to highly diverse user needs."
+        ],
+        "simple_explanation": "SlideTailor generates personalized presentation slides for scientific papers by understanding user preferences from an example pair and a visual template, making the process easier and more aligned to individual needs. It also ensures the slide content aligns with the oral narration.",
+        "example": "Not applicable",
+        "problem_domain": "NLP",
+        "sub_domain": "Document-to-Slides Generation",
+        "innovation_score": 8,
+        "technical_keywords": [
+          "personalized slide generation",
+          "user preferences",
+          "chain-of-speech",
+          "editable slides",
+          "scientific papers"
+        ],
+        "analysis_type": "abstract",
+        "content_length": 1398
+      },
+      "cluster_id": 0
+    },
+    {
+      "id": "2512.18745",
+      "title": "InSight-o3: Empowering Multimodal Foundation Models with Generalized Visual Search",
+      "abstract": "The ability for AI agents to \"think with images\" requires a sophisticated blend of reasoning and perception. However, current open multimodal agents still largely fall short on the reasoning aspect crucial for real-world tasks like analyzing documents with dense charts/diagrams and navigating maps. To address this gap, we introduce O3-Bench, a new benchmark designed to evaluate multimodal reasoning with interleaved attention to visual details. O3-Bench features challenging problems that require agents to piece together subtle visual information from distinct image areas through multi-step reasoning. The problems are highly challenging even for frontier systems like OpenAI o3, which only obtains 40.8% accuracy on O3-Bench. To make progress, we propose InSight-o3, a multi-agent framework consisting of a visual reasoning agent (vReasoner) and a visual search agent (vSearcher) for which we introduce the task of generalized visual search -- locating relational, fuzzy, or conceptual regions described in free-form language, beyond just simple objects or figures in natural images. We then present a multimodal LLM purpose-trained for this task via reinforcement learning. As a plug-and-play agent, our vSearcher empowers frontier multimodal models (as vReasoners), significantly improving their performance on a wide range of benchmarks. This marks a concrete step towards powerful o3-like open systems. Our code and dataset can be found at https://github.com/m-Just/InSight-o3 .",
+      "summary": "The ability for AI agents to \"think with images\" requires a sophisticated blend of reasoning and perception. However, current open multimodal agents still largely fall short on the reasoning aspect crucial for real-world tasks like analyzing documents with dense charts/diagrams and navigating maps. To address this gap, we introduce O3-Bench, a new benchmark designed to evaluate multimodal reasoning with interleaved attention to visual details. O3-Bench features challenging problems that require agents to piece together subtle visual information from distinct image areas through multi-step reasoning. The problems are highly challenging even for frontier systems like OpenAI o3, which only obtains 40.8% accuracy on O3-Bench. To make progress, we propose InSight-o3, a multi-agent framework consisting of a visual reasoning agent (vReasoner) and a visual search agent (vSearcher) for which we introduce the task of generalized visual search -- locating relational, fuzzy, or conceptual regions described in free-form language, beyond just simple objects or figures in natural images. We then present a multimodal LLM purpose-trained for this task via reinforcement learning. As a plug-and-play agent, our vSearcher empowers frontier multimodal models (as vReasoners), significantly improving their performance on a wide range of benchmarks. This marks a concrete step towards powerful o3-like open systems. Our code and dataset can be found at https://github.com/m-Just/InSight-o3 .",
+      "upvotes": 2,
+      "daily_rank": 12,
+      "published_date": "2025-12-21T14:23:07.000Z",
+      "published_at": "2025-12-21T14:23:07.000Z",
+      "submitted_at": "2025-12-29T04:36:37.110Z",
+      "scraped_at": "2025-12-29T12:42:20.710237",
+      "authors": [
+        "Kaican Li",
+        "Lewei Yao",
+        "Jiannan Wu",
+        "Tiezheng Yu",
+        "Jierun Chen",
+        "Haoli Bai",
+        "Lu Hou",
+        "Lanqing Hong",
+        "Wei Zhang",
+        "Nevin L. Zhang"
+      ],
+      "institutions": [
+        ""
+      ],
+      "organization": "",
+      "organization_short": "",
+      "arxiv_id": "2512.18745",
+      "arxiv_url": "https://arxiv.org/abs/2512.18745",
+      "pdf_url": "https://arxiv.org/pdf/2512.18745.pdf",
+      "hf_url": "https://huggingface.co/papers/2512.18745",
+      "huggingface_url": "https://huggingface.co/papers/2512.18745",
+      "github_url": "https://github.com/m-Just/InSight-o3",
+      "project_url": "",
+      "github_stars": 0,
+      "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2512.18745.png",
+      "media_urls": [],
+      "num_comments": 1,
+      "is_author_participating": true,
+      "comments": [],
+      "submitted_by": "m-Just",
+      "ai_summary": "O3-Bench evaluates multimodal reasoning with interleaved attention to visual details, while InSight-o3 uses a multi-agent framework to improve performance through specialized visual search and reasoning tasks.",
+      "ai_keywords": [
+        "multimodal agents",
+        "reasoning",
+        "perception",
+        "O3-Bench",
+        "interleaved attention",
+        "visual reasoning",
+        "visual search",
+        "vReasoner",
+        "vSearcher",
+        "generalized visual search",
+        "multimodal LLM",
+        "reinforcement learning"
+      ],
+      "badges": [],
+      "models_citing": 0,
+      "datasets_citing": 0,
+      "spaces_citing": 0,
+      "collections": [],
+      "analysis": {
+        "motivation": "This work addresses the need for AI agents to 'think with images' by improving their reasoning capabilities in multimodal tasks. Current systems struggle with complex real-world scenarios like analyzing dense charts, diagrams, and maps, which require a combination of visual perception and reasoning. The paper aims to bridge this gap, enabling more effective multimodal reasoning.",
+        "problem_formulation": "The exact problem is the deficiency in multimodal reasoning abilities of current AI systems, particularly in tasks requiring interleaved attention to visual details and multi-step reasoning. Challenges include interpreting subtle visual information, connecting disparate visual elements, and performing generalized visual searches.",
+        "methodology": "The paper introduces a new benchmark, O3-Bench, to evaluate multimodal reasoning. It proposes InSight-o3, a multi-agent framework composed of a visual reasoning agent (vReasoner) and a visual search agent (vSearcher). The vSearcher is designed for generalized visual search, which involves identifying relational, fuzzy, or conceptual regions based on free-form language. A multimodal LLM is trained for this task using reinforcement learning, which can be plugged into existing multimodal models to enhance their capabilities.",
+        "results": {
+          "key_findings": [
+            "O3-Bench presents highly challenging multimodal reasoning problems.",
+            "OpenAI o3 achieves only a 40.8% accuracy on O3-Bench, indicating the difficulty of the tasks.",
+            "InSight-o3 significantly improves multimodal model performance on various benchmarks."
+          ],
+          "metrics": {
+            "accuracy": "40.8% on O3-Bench for OpenAI o3"
+          },
+          "datasets": [
+            "O3-Bench"
+          ],
+          "baselines": [
+            "OpenAI o3"
+          ]
+        },
+        "ablations": "Not mentioned",
+        "related_work": "This work builds on and improves the capabilities of existing multimodal systems by addressing the reasoning aspect, which is often underdeveloped in prior efforts. Specific prior methods are not mentioned in the abstract.",
+        "training_approach": "reinforcement learning",
+        "limitations": [
+          "Performance of frontier systems like OpenAI o3 remains low on challenging benchmarks like O3-Bench.",
+          "Specific details on generalized visual search task performance beyond benchmarks are not provided."
+        ],
+        "future_work": [
+          "Expanding the scope of O3-Bench to include more diverse multimodal tasks.",
+          "Enhancing the robustness of generalized visual search for broader applicability."
+        ],
+        "simple_explanation": "This paper introduces a framework to help AI systems reason better when working with images. It does this by teaching systems to find and interpret complex visual information described in natural language, improving their performance on difficult tasks like analyzing maps or charts.",
+        "example": "Not applicable",
+        "problem_domain": "Multimodal AI",
+        "sub_domain": "Visual Reasoning and Search",
+        "innovation_score": 8,
+        "technical_keywords": [
+          "multimodal reasoning",
+          "visual search",
+          "generalized visual search",
+          "O3-Bench",
+          "reinforcement learning"
+        ],
+        "analysis_type": "abstract",
+        "content_length": 1488
+      },
+      "cluster_id": 1
+    },
+    {
+      "id": "2512.21980",
+      "title": "A 58-Addition, Rank-23 Scheme for General 3x3 Matrix Multiplication",
+      "abstract": "This paper presents a new state-of-the-art algorithm for exact 3times3 matrix multiplication over general non-commutative rings, achieving a rank-23 scheme with only 58 scalar additions. This improves the previous best additive complexity of 60 additions without a change of basis. The result was discovered through an automated search combining ternary-restricted flip-graph exploration with greedy intersection reduction for common subexpression elimination. The resulting scheme uses only coefficients from {-1, 0, 1}, ensuring both efficiency and portability across arbitrary fields. The total scalar operation count is reduced from 83 to 81.",
+      "summary": "This paper presents a new state-of-the-art algorithm for exact 3times3 matrix multiplication over general non-commutative rings, achieving a rank-23 scheme with only 58 scalar additions. This improves the previous best additive complexity of 60 additions without a change of basis. The result was discovered through an automated search combining ternary-restricted flip-graph exploration with greedy intersection reduction for common subexpression elimination. The resulting scheme uses only coefficients from {-1, 0, 1}, ensuring both efficiency and portability across arbitrary fields. The total scalar operation count is reduced from 83 to 81.",
+      "upvotes": 0,
+      "daily_rank": 13,
+      "published_date": "2025-12-26T10:58:54.000Z",
+      "published_at": "2025-12-26T10:58:54.000Z",
+      "submitted_at": "2025-12-29T04:37:42.134Z",
+      "scraped_at": "2025-12-29T12:42:20.710241",
+      "authors": [
+        "A. I. Perminov"
+      ],
+      "institutions": [
+        ""
+      ],
+      "organization": "",
+      "organization_short": "",
+      "arxiv_id": "2512.21980",
+      "arxiv_url": "https://arxiv.org/abs/2512.21980",
+      "pdf_url": "https://arxiv.org/pdf/2512.21980.pdf",
+      "hf_url": "https://huggingface.co/papers/2512.21980",
+      "huggingface_url": "https://huggingface.co/papers/2512.21980",
+      "github_url": "https://github.com/dronperminov/ternary_flip_graph",
+      "project_url": "",
+      "github_stars": 0,
+      "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2512.21980.png",
+      "media_urls": [],
+      "num_comments": 1,
+      "is_author_participating": false,
+      "comments": [],
+      "submitted_by": "dronperminov",
+      "ai_summary": "",
+      "ai_keywords": [],
+      "badges": [],
+      "models_citing": 0,
+      "datasets_citing": 0,
+      "spaces_citing": 0,
+      "collections": [],
+      "analysis": {
+        "motivation": "This work is important as it tackles the problem of optimizing the computational complexity of 3x3 matrix multiplication over general non-commutative rings, which has applications in fields like algebraic computation, computer science, and optimization. Specifically, it aims to reduce the additive complexity of matrix multiplication, a fundamental operation in many algorithms.",
+        "problem_formulation": "The problem is to find a more efficient algorithm for multiplying two 3x3 matrices over general non-commutative rings, minimizing scalar additions while maintaining accuracy. The key challenge is to achieve this improvement without requiring a change of basis and while ensuring portability across arbitrary fields.",
+        "methodology": "The paper introduces a new algorithm developed through an automated search process combining ternary-restricted flip-graph exploration with greedy intersection reduction. This approach effectively eliminates common subexpressions to reduce the number of scalar additions. The resulting scheme uses coefficients limited to {-1, 0, 1}, ensuring simplicity and general applicability.",
+        "results": {
+          "key_findings": [
+            "The new algorithm achieves a rank-23 scheme for 3x3 matrix multiplication with only 58 scalar additions.",
+            "This result improves the previous best additive complexity of 60 additions.",
+            "The total scalar operation count is reduced from 83 to 81."
+          ],
+          "metrics": {
+            "additive_complexity": "Reduced from 60 to 58 additions",
+            "scalar_operations": "Reduced from 83 to 81"
+          },
+          "datasets": [
+            "Not mentioned"
+          ],
+          "baselines": [
+            "Previous rank-23 schemes with 60 additions"
+          ]
+        },
+        "ablations": "Not mentioned",
+        "related_work": "This work directly improves upon previous rank-23 schemes for 3x3 matrix multiplication, which achieved 60 scalar additions. It also builds on prior methods for common subexpression elimination and automated algorithm discovery.",
+        "training_approach": "Not applicable",
+        "limitations": [
+          "Limited to 3x3 matrix multiplication; applicability to larger matrices is not discussed.",
+          "No experimental evaluation provided to compare performance in real-world computational environments."
+        ],
+        "future_work": [
+          "Extending the approach to larger matrix sizes, such as 4x4 or higher dimensions.",
+          "Applying the methodology to other algebraic problems where additive complexity is critical."
+        ],
+        "simple_explanation": "This paper presents a new algorithm that makes multiplying two 3x3 matrices faster by reducing the number of additions required from 60 to 58. The algorithm is simple, uses small numbers like -1, 0, and 1, and works in a wide range of mathematical systems.",
+        "example": "Not applicable",
+        "problem_domain": "Theoretical Computer Science",
+        "sub_domain": "Algebraic Computation",
+        "innovation_score": 8,
+        "technical_keywords": [
+          "matrix multiplication",
+          "non-commutative rings",
+          "additive complexity",
+          "rank-23 schemes",
+          "common subexpression elimination"
+        ],
+        "analysis_type": "abstract",
+        "content_length": 646
+      },
+      "cluster_id": 4
+    }
+  ],
+  "clusters": {
+    "0": {
+      "id": 0,
+      "cluster_name": "Retrieval-Augmented NLP and Long Contexts",
+      "theme": "Papers focusing on efficient retrieval-augmented generation and inference optimization in NLP, emphasizing long-context understanding and time-critical applications.",
+      "key_topics": [
+        "retrieval-augmented generation",
+        "long-context understanding",
+        "efficient inference"
+      ],
+      "paper_count": 3,
+      "paper_ids": [
+        "2512.17220",
+        "2512.21859",
+        "2512.20292"
+      ]
+    },
+    "1": {
+      "id": 1,
+      "cluster_name": "Multimodal Perception and Reasoning",
+      "theme": "Research on improving multimodal AI systems, focusing on reasoning, perceptual shaping, and unified understanding across modalities.",
+      "key_topics": [
+        "multimodal reasoning",
+        "vision-language models",
+        "perceptual shaping"
+      ],
+      "paper_count": 4,
+      "paper_ids": [
+        "2512.22120",
+        "2512.21675",
+        "2512.21643",
+        "2512.18745"
+      ]
+    },
+    "2": {
+      "id": 2,
+      "cluster_name": "Video and Image Generation",
+      "theme": "Advancements in generative models for video and image editing, with an emphasis on realism, social reasoning, and user-driven editing capabilities.",
+      "key_topics": [
+        "video generation",
+        "image editing",
+        "social reasoning"
+      ],
+      "paper_count": 3,
+      "paper_ids": [
+        "2512.17504",
+        "2512.22118",
+        "2512.21507"
+      ]
+    },
+    "3": {
+      "id": 3,
+      "cluster_name": "Reinforcement Learning and Coding Agents",
+      "theme": "Exploring reinforcement learning in practical applications, including GUI navigation and software engineering agents.",
+      "key_topics": [
+        "reinforcement learning",
+        "coding agents",
+        "GUI interaction"
+      ],
+      "paper_count": 2,
+      "paper_ids": [
+        "2512.22047",
+        "2512.21919"
+      ]
+    },
+    "4": {
+      "id": 4,
+      "cluster_name": "Theoretical and Specialized Models",
+      "theme": "Specialized computational models and algorithms addressing niche problems, such as matrix multiplication and causal reasoning in weather prediction.",
+      "key_topics": [
+        "matrix multiplication",
+        "weather prediction",
+        "specialized algorithms"
+      ],
+      "paper_count": 2,
+      "paper_ids": [
+        "2512.21643",
+        "2512.21980"
+      ]
+    }
+  }
+}

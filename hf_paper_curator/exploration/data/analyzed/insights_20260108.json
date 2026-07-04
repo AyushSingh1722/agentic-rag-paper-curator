@@ -1,0 +1,161 @@
+{
+  "analysis_types": {
+    "full_pdf": 2,
+    "abstract": 11
+  },
+  "top_domains": [
+    [
+      "Natural Language Processing",
+      4
+    ],
+    [
+      "Natural Language Processing (NLP)",
+      3
+    ],
+    [
+      "Computer Vision",
+      3
+    ],
+    [
+      "Multimodal Learning",
+      1
+    ],
+    [
+      "Reinforcement Learning",
+      1
+    ]
+  ],
+  "training_approaches": [
+    [
+      "Not mentioned",
+      6
+    ],
+    [
+      "supervised",
+      2
+    ],
+    [
+      "Not applicable",
+      1
+    ],
+    [
+      "Reinforcement learning for the multi-step routing path; training-free for the cluster-based routing path.",
+      1
+    ],
+    [
+      "Supervised fine-tuning, reinforcement learning, and continued pre-training.",
+      1
+    ],
+    [
+      "Reinforcement learning",
+      1
+    ],
+    [
+      "Zero-shot (training-free initialization)",
+      1
+    ]
+  ],
+  "avg_innovation_score": 7.923076923076923,
+  "highly_innovative": 13,
+  "popular_datasets": [
+    [
+      "o",
+      6
+    ],
+    [
+      "t",
+      6
+    ],
+    [
+      "e",
+      6
+    ],
+    [
+      "n",
+      6
+    ],
+    [
+      "Not mentioned",
+      4
+    ],
+    [
+      "N",
+      3
+    ],
+    [
+      " ",
+      3
+    ],
+    [
+      "m",
+      3
+    ],
+    [
+      "i",
+      3
+    ],
+    [
+      "d",
+      3
+    ]
+  ],
+  "papers_with_github": 3,
+  "github_percentage": 23.076923076923077,
+  "total_github_stars": 15,
+  "avg_github_stars": 5.0,
+  "total_upvotes": 114,
+  "avg_upvotes": 8.76923076923077,
+  "total_papers": 13,
+  "top_institutions": [
+    [
+      "BUPT AI PRIS",
+      1
+    ],
+    [
+      "Kling Team",
+      1
+    ],
+    [
+      "Tsinghua University",
+      1
+    ],
+    [
+      "Scale AI",
+      1
+    ],
+    [
+      "Knovel Engineering",
+      1
+    ],
+    [
+      "Peking University",
+      1
+    ],
+    [
+      "ByteDance",
+      1
+    ],
+    [
+      "National Yang Ming Chiao Tung University",
+      1
+    ]
+  ],
+  "cluster_count": 5,
+  "largest_cluster": {
+    "id": 0,
+    "cluster_name": "Fine-Tuning and Evaluation Challenges",
+    "theme": "These papers address challenges in fine-tuning and evaluating large language models, focusing on catastrophic forgetting, benchmark consistency, and adversarial robustness.",
+    "key_topics": [
+      "fine-tuning",
+      "benchmark evaluation",
+      "catastrophic forgetting",
+      "robustness"
+    ],
+    "paper_count": 3,
+    "paper_ids": [
+      "2601.02151",
+      "2601.03986",
+      "2601.03699"
+    ]
+  }
+}

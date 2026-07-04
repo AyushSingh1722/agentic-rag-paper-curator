@@ -1,0 +1,63 @@
+{
+  "top_domains": [
+    [
+      "Computer Vision",
+      4
+    ],
+    [
+      "Reinforcement Learning",
+      2
+    ],
+    [
+      "Natural Language Processing",
+      1
+    ]
+  ],
+  "avg_innovation_score": 8.0,
+  "highly_innovative": 7,
+  "papers_with_github": 3,
+  "github_percentage": 42.857142857142854,
+  "total_github_stars": 83,
+  "avg_github_stars": 27.666666666666668,
+  "total_upvotes": 145,
+  "avg_upvotes": 20.714285714285715,
+  "top_institutions": [
+    [
+      "",
+      3
+    ],
+    [
+      "UC Berkeley",
+      1
+    ],
+    [
+      "Google",
+      1
+    ],
+    [
+      "The University of Sydney",
+      1
+    ],
+    [
+      "University of Illinois at Urbana-Champaign",
+      1
+    ]
+  ],
+  "cluster_count": 5,
+  "largest_cluster": {
+    "cluster_name": "3D Video Foundation Models",
+    "theme": "Research focused on understanding and generating videos using spatial memory and 3D encoding within video foundation models.",
+    "key_topics": [
+      "video generation",
+      "3D understanding",
+      "spatial memory",
+      "video foundation models"
+    ],
+    "id": 0,
+    "paper_count": 2,
+    "paper_ids": [
+      "2512.15716",
+      "2512.19949"
+    ]
+  }
+}

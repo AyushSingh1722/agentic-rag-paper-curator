@@ -1,0 +1,1361 @@
+[
+  {
+    "id": "2601.02151",
+    "title": "Entropy-Adaptive Fine-Tuning: Resolving Confident Conflicts to Mitigate Forgetting",
+    "abstract": "Supervised Fine-Tuning (SFT) is the standard paradigm for domain adaptation, yet it frequently incurs the cost of catastrophic forgetting. In sharp contrast, on-policy Reinforcement Learning (RL) effectively preserves general capabilities. We investigate this discrepancy and identify a fundamental distributional gap: while RL aligns with the model's internal belief, SFT forces the model to fit external supervision. This mismatch often manifests as \"Confident Conflicts\" tokens characterized by low probability but low entropy. In these instances, the model is highly confident in its own prediction but is forced to learn a divergent ground truth, triggering destructive gradient updates. To address this, we propose Entropy-Adaptive Fine-Tuning (EAFT). Unlike methods relying solely on prediction probability, EAFT utilizes token-level entropy as a gating mechanism to distinguish between epistemic uncertainty and knowledge conflict. This allows the model to learn from uncertain samples while suppressing gradients on conflicting data. Extensive experiments on Qwen and GLM series (ranging from 4B to 32B parameters) across mathematical, medical, and agentic domains confirm our hypothesis. EAFT consistently matches the downstream performance of standard SFT while significantly mitigating the degradation of general capabilities.",
+    "summary": "Supervised Fine-Tuning (SFT) is the standard paradigm for domain adaptation, yet it frequently incurs the cost of catastrophic forgetting. In sharp contrast, on-policy Reinforcement Learning (RL) effectively preserves general capabilities. We investigate this discrepancy and identify a fundamental distributional gap: while RL aligns with the model's internal belief, SFT forces the model to fit external supervision. This mismatch often manifests as \"Confident Conflicts\" tokens characterized by low probability but low entropy. In these instances, the model is highly confident in its own prediction but is forced to learn a divergent ground truth, triggering destructive gradient updates. To address this, we propose Entropy-Adaptive Fine-Tuning (EAFT). Unlike methods relying solely on prediction probability, EAFT utilizes token-level entropy as a gating mechanism to distinguish between epistemic uncertainty and knowledge conflict. This allows the model to learn from uncertain samples while suppressing gradients on conflicting data. Extensive experiments on Qwen and GLM series (ranging from 4B to 32B parameters) across mathematical, medical, and agentic domains confirm our hypothesis. EAFT consistently matches the downstream performance of standard SFT while significantly mitigating the degradation of general capabilities.",
+    "upvotes": 51,
+    "daily_rank": 1,
+    "published_date": "2026-01-05T14:28:17.000Z",
+    "published_at": "2026-01-05T14:28:17.000Z",
+    "submitted_at": "2026-01-08T01:42:04.476Z",
+    "scraped_at": "2026-01-08T14:48:17.629008",
+    "authors": [
+      "Muxi Diao",
+      "Lele Yang",
+      "Wuxuan Gong",
+      "Yutong Zhang",
+      "Zhonghao Yan",
+      "Yufei Han",
+      "Kongming Liang",
+      "Weiran Xu",
+      "Zhanyu Ma"
+    ],
+    "institutions": [
+      "BUPT AI PRIS"
+    ],
+    "organization": "BUPT AI PRIS",
+    "organization_short": "BUPT-PRIS",
+    "arxiv_id": "2601.02151",
+    "arxiv_url": "https://arxiv.org/abs/2601.02151",
+    "pdf_url": "https://arxiv.org/pdf/2601.02151.pdf",
+    "hf_url": "https://huggingface.co/papers/2601.02151",
+    "huggingface_url": "https://huggingface.co/papers/2601.02151",
+    "github_url": "https://github.com/PRIS-CV/EAFT",
+    "project_url": "https://ymxyll.github.io/EAFT/",
+    "github_stars": 4,
+    "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2601.02151.png",
+    "media_urls": [],
+    "num_comments": 6,
+    "is_author_participating": true,
+    "comments": [],
+    "submitted_by": "ssl-asuka",
+    "ai_summary": "Entropy-Adaptive Fine-Tuning addresses catastrophic forgetting in supervised fine-tuning by using token-level entropy to distinguish uncertainty from knowledge conflict, enabling better preservation of general capabilities.",
+    "ai_keywords": [
+      "supervised fine-tuning",
+      "reinforcement learning",
+      "catastrophic forgetting",
+      "distributional gap",
+      "confident conflicts",
+      "entropy-adaptive fine-tuning",
+      "epistemic uncertainty",
+      "gradient updates",
+      "downstream performance",
+      "general capabilities"
+    ],
+    "badges": [
+      "#1 Paper of the day"
+    ],
+    "models_citing": 0,
+    "datasets_citing": 0,
+    "spaces_citing": 0,
+    "collections": [],
+    "analysis": {
+      "motivation": "This work is important as it addresses the issue of catastrophic forgetting in supervised fine-tuning (SFT) for large language models (LLMs). It proposes a method to preserve general capabilities while adapting models to domain-specific tasks.",
+      "problem_formulation": "The paper identifies 'Confident Conflicts' (low-entropy, low-probability tokens) as the primary cause of catastrophic forgetting during SFT. These conflicts occur when the model is forced to fit ground-truth labels that starkly diverge from its confident predictions, leading to destructive gradient updates.",
+      "methodology": "The proposed method, Entropy-Adaptive Fine-Tuning (EAFT), utilizes token-level entropy as a gating mechanism to modulate training loss. By down-weighting low-entropy tokens (indicative of confident conflicts), EAFT suppresses destructive gradients while allowing adaptation on high-entropy tokens. This approach dynamically adjusts supervision based on epistemic uncertainty.",
+      "results": {
+        "key_findings": [
+          "EAFT significantly mitigates catastrophic forgetting compared to standard SFT.",
+          "EAFT matches or exceeds SFT in downstream task performance across mathematical, medical, and agentic domains.",
+          "EAFT achieves Pareto improvement by balancing domain-specific proficiency with general capability preservation."
+        ],
+        "metrics": {
+          "accuracy": "Not mentioned",
+          "F1": "Not mentioned"
+        },
+        "datasets": [
+          "Not mentioned"
+        ],
+        "baselines": [
+          "Standard Supervised Fine-Tuning (SFT)",
+          "On-policy Reinforcement Learning (RL)"
+        ]
+      },
+      "ablations": "Not mentioned",
+      "related_work": "This work builds on prior studies on catastrophic forgetting in SFT (e.g., Kirkpatrick et al., 2017; Ouyang et al., 2022) and contrasts it with on-policy RL, which has demonstrated robustness in preserving general capabilities (e.g., Chen et al., 2025; Shenfeld et al., 2025). It introduces entropy-based gating as a novel solution to mitigate conflicts.",
+      "training_approach": "supervised",
+      "limitations": [
+        "Specific datasets used for evaluation are not mentioned.",
+        "The method's scalability to other domains or smaller models is not explored in detail."
+      ],
+      "future_work": [
+        "Expanding EAFT to cover additional domains beyond mathematics, medical, and agentic tasks.",
+        "Investigating the impact of EAFT on smaller-scale models or low-resource settings."
+      ],
+      "simple_explanation": "The paper proposes a new fine-tuning method that uses token-level entropy to identify and suppress harmful updates when the model is forced to learn from tokens it is highly confident about but disagrees with the ground truth. This helps the model avoid forgetting its general knowledge while adapting to specific tasks.",
+      "example": "If a model predicts 'ball' with high confidence but is forced to learn 'truncated icosahedron' as the correct label, EAFT would down-weight the gradient update for this token to prevent distortion of the model's representation.",
+      "problem_domain": "Natural Language Processing",
+      "sub_domain": "Large Language Models, Fine-Tuning",
+      "innovation_score": 8,
+      "technical_keywords": [
+        "catastrophic forgetting",
+        "supervised fine-tuning",
+        "entropy gating",
+        "confident conflicts",
+        "large language models"
+      ],
+      "analysis_type": "full_pdf",
+      "content_length": 42402
+    }
+  },
+  {
+    "id": "2601.03986",
+    "title": "Benchmark^2: Systematic Evaluation of LLM Benchmarks",
+    "abstract": "The rapid proliferation of benchmarks for evaluating large language models (LLMs) has created an urgent need for systematic methods to assess benchmark quality itself. We propose Benchmark^2, a comprehensive framework comprising three complementary metrics: (1) Cross-Benchmark Ranking Consistency, measuring whether a benchmark produces model rankings aligned with peer benchmarks; (2) Discriminability Score, quantifying a benchmark's ability to differentiate between models; and (3) Capability Alignment Deviation, identifying problematic instances where stronger models fail but weaker models succeed within the same model family. We conduct extensive experiments across 15 benchmarks spanning mathematics, reasoning, and knowledge domains, evaluating 11 LLMs across four model families. Our analysis reveals significant quality variations among existing benchmarks and demonstrates that selective benchmark construction based on our metrics can achieve comparable evaluation performance with substantially reduced test sets.",
+    "summary": "The rapid proliferation of benchmarks for evaluating large language models (LLMs) has created an urgent need for systematic methods to assess benchmark quality itself. We propose Benchmark^2, a comprehensive framework comprising three complementary metrics: (1) Cross-Benchmark Ranking Consistency, measuring whether a benchmark produces model rankings aligned with peer benchmarks; (2) Discriminability Score, quantifying a benchmark's ability to differentiate between models; and (3) Capability Alignment Deviation, identifying problematic instances where stronger models fail but weaker models succeed within the same model family. We conduct extensive experiments across 15 benchmarks spanning mathematics, reasoning, and knowledge domains, evaluating 11 LLMs across four model families. Our analysis reveals significant quality variations among existing benchmarks and demonstrates that selective benchmark construction based on our metrics can achieve comparable evaluation performance with substantially reduced test sets.",
+    "upvotes": 22,
+    "daily_rank": 2,
+    "published_date": "2026-01-07T14:59:03.000Z",
+    "published_at": "2026-01-07T14:59:03.000Z",
+    "submitted_at": "2026-01-08T01:59:31.547Z",
+    "scraped_at": "2026-01-08T14:48:17.629081",
+    "authors": [
+      "Qi Qian",
+      "Chengsong Huang",
+      "Jingwen Xu",
+      "Changze Lv",
+      "Muling Wu",
+      "Wenhao Liu",
+      "Xiaohua Wang",
+      "Zhenghua Wang",
+      "Zisu Huang",
+      "Muzhao Tian",
+      "Jianhan Xu",
+      "Kun Hu",
+      "He-Da Wang",
+      "Yao Hu",
+      "Xuanjing Huang",
+      "Xiaoqing Zheng"
+    ],
+    "institutions": [
+      ""
+    ],
+    "organization": "",
+    "organization_short": "",
+    "arxiv_id": "2601.03986",
+    "arxiv_url": "https://arxiv.org/abs/2601.03986",
+    "pdf_url": "https://arxiv.org/pdf/2601.03986.pdf",
+    "hf_url": "https://huggingface.co/papers/2601.03986",
+    "huggingface_url": "https://huggingface.co/papers/2601.03986",
+    "github_url": "",
+    "project_url": "",
+    "github_stars": 0,
+    "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2601.03986.png",
+    "media_urls": [],
+    "num_comments": 2,
+    "is_author_participating": true,
+    "comments": [],
+    "submitted_by": "ChengsongHuang",
+    "ai_summary": "Researchers developed Benchmark^2, a framework with three metrics to evaluate benchmark quality for large language models, revealing significant variations in existing benchmarks and enabling more efficient evaluation through selective benchmark construction.",
+    "ai_keywords": [
+      "Benchmark^2",
+      "cross-benchmark ranking consistency",
+      "discriminability score",
+      "capability alignment deviation",
+      "large language models",
+      "benchmarks",
+      "model rankings",
+      "evaluation performance",
+      "test sets"
+    ],
+    "badges": [
+      "#2 Paper of the day"
+    ],
+    "models_citing": 0,
+    "datasets_citing": 0,
+    "spaces_citing": 0,
+    "collections": [],
+    "analysis": {
+      "motivation": "The rapid proliferation of benchmarks for evaluating large language models (LLMs) has led to inconsistencies and uncertainties about benchmark reliability. This paper addresses the need for systematic methods to assess benchmark quality and proposes a framework to improve evaluation robustness and efficiency.",
+      "problem_formulation": "The paper investigates the issue of inconsistent rankings, low discriminative power, and rank-inconsistent test items across existing benchmarks used to evaluate LLMs. These challenges hinder reliable comparison and evaluation of model capabilities, making benchmark quality assessment critical.",
+      "methodology": "The paper introduces BENCHMARK2, a framework comprising three metrics: (1) Cross-Benchmark Ranking Consistency (CBRC), which measures ranking alignment across benchmarks; (2) Discriminability Score (DS), which quantifies a benchmark's ability to differentiate between models of varying performance; and (3) Capability Alignment Deviation (CAD), which identifies cases where stronger models fail on tasks that weaker models succeed at within the same family. Extensive experiments are conducted across 15 benchmarks and 11 LLMs, spanning mathematics, reasoning, and knowledge domains.",
+      "results": {
+        "key_findings": [
+          "Significant quality variations exist among current benchmarks.",
+          "Selective benchmark construction based on BENCHMARK2 metrics can achieve comparable evaluation performance with reduced test sets.",
+          "High-quality benchmarks exhibit better ranking consistency, discriminative power, and fewer rank-inconsistent items."
+        ],
+        "metrics": {
+          "accuracy": "Not mentioned",
+          "F1": "Not mentioned"
+        },
+        "datasets": [
+          "Not mentioned"
+        ],
+        "baselines": [
+          "Not mentioned"
+        ]
+      },
+      "ablations": "Not mentioned",
+      "related_work": "This paper builds upon the existing benchmark frameworks by introducing systematic metrics to evaluate their reliability, filling a gap in benchmark quality assessment which has been largely overlooked in previous works.",
+      "training_approach": "Not applicable",
+      "limitations": [
+        "The framework relies heavily on predefined benchmark characteristics and may not generalize to novel domains.",
+        "The paper does not address how the proposed metrics scale with increasing benchmark complexity."
+      ],
+      "future_work": [
+        "Explore the generalizability of BENCHMARK2 metrics to other domains beyond mathematics, reasoning, and knowledge.",
+        "Investigate automated methods for benchmark construction using BENCHMARK2 metrics."
+      ],
+      "simple_explanation": "The paper proposes a framework to evaluate the quality of benchmarks used for testing large language models. It introduces three metrics that assess ranking consistency, model differentiation ability, and rank-inconsistent behaviors to improve benchmark reliability.",
+      "example": "If Benchmark A ranks Model X higher than Model Y, but Benchmarks B and C consistently rank Model Y higher, BENCHMARK2 would flag Benchmark A as unreliable due to low Cross-Benchmark Ranking Consistency.",
+      "problem_domain": "Natural Language Processing (NLP)",
+      "sub_domain": "Large Language Model Evaluation",
+      "innovation_score": 8,
+      "technical_keywords": [
+        "benchmark evaluation",
+        "large language models",
+        "ranking consistency",
+        "discriminability",
+        "capability alignment"
+      ],
+      "analysis_type": "full_pdf",
+      "content_length": 41157
+    }
+  },
+  {
+    "id": "2601.03872",
+    "title": "Atlas: Orchestrating Heterogeneous Models and Tools for Multi-Domain Complex Reasoning",
+    "abstract": "The integration of large language models (LLMs) with external tools has significantly expanded the capabilities of AI agents. However, as the diversity of both LLMs and tools increases, selecting the optimal model-tool combination becomes a high-dimensional optimization challenge. Existing approaches often rely on a single model or fixed tool-calling logic, failing to exploit the performance variations across heterogeneous model-tool pairs. In this paper, we present ATLAS (Adaptive Tool-LLM Alignment and Synergistic Invocation), a dual-path framework for dynamic tool usage in cross-domain complex reasoning. ATLAS operates via a dual-path approach: (1) training-free cluster-based routing that exploits empirical priors for domain-specific alignment, and (2) RL-based multi-step routing that explores autonomous trajectories for out-of-distribution generalization. Extensive experiments across 15 benchmarks demonstrate that our method outperforms closed-source models like GPT-4o, surpassing existing routing methods on both in-distribution (+10.1%) and out-of-distribution (+13.1%) tasks. Furthermore, our framework shows significant gains in visual reasoning by orchestrating specialized multi-modal tools.",
+    "summary": "The integration of large language models (LLMs) with external tools has significantly expanded the capabilities of AI agents. However, as the diversity of both LLMs and tools increases, selecting the optimal model-tool combination becomes a high-dimensional optimization challenge. Existing approaches often rely on a single model or fixed tool-calling logic, failing to exploit the performance variations across heterogeneous model-tool pairs. In this paper, we present ATLAS (Adaptive Tool-LLM Alignment and Synergistic Invocation), a dual-path framework for dynamic tool usage in cross-domain complex reasoning. ATLAS operates via a dual-path approach: (1) training-free cluster-based routing that exploits empirical priors for domain-specific alignment, and (2) RL-based multi-step routing that explores autonomous trajectories for out-of-distribution generalization. Extensive experiments across 15 benchmarks demonstrate that our method outperforms closed-source models like GPT-4o, surpassing existing routing methods on both in-distribution (+10.1%) and out-of-distribution (+13.1%) tasks. Furthermore, our framework shows significant gains in visual reasoning by orchestrating specialized multi-modal tools.",
+    "upvotes": 19,
+    "daily_rank": 3,
+    "published_date": "2026-01-07T12:38:33.000Z",
+    "published_at": "2026-01-07T12:38:33.000Z",
+    "submitted_at": "2026-01-08T04:50:03.287Z",
+    "scraped_at": "2026-01-08T14:48:17.629117",
+    "authors": [
+      "Jinyang Wu",
+      "Guocheng Zhai",
+      "Ruihan Jin",
+      "Jiahao Yuan",
+      "Yuhao Shen",
+      "Shuai Zhang",
+      "Zhengqi Wen",
+      "Jianhua Tao"
+    ],
+    "institutions": [
+      ""
+    ],
+    "organization": "",
+    "organization_short": "",
+    "arxiv_id": "2601.03872",
+    "arxiv_url": "https://arxiv.org/abs/2601.03872",
+    "pdf_url": "https://arxiv.org/pdf/2601.03872.pdf",
+    "hf_url": "https://huggingface.co/papers/2601.03872",
+    "huggingface_url": "https://huggingface.co/papers/2601.03872",
+    "github_url": "",
+    "project_url": "",
+    "github_stars": 0,
+    "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2601.03872.png",
+    "media_urls": [],
+    "num_comments": 1,
+    "is_author_participating": true,
+    "comments": [],
+    "submitted_by": "Jinyang23",
+    "ai_summary": "ATLAS is a dual-path framework that dynamically selects optimal model-tool combinations for cross-domain reasoning through cluster-based routing and reinforcement learning-based multi-step routing, achieving superior performance on complex reasoning tasks.",
+    "ai_keywords": [
+      "large language models",
+      "external tools",
+      "model-tool combination",
+      "high-dimensional optimization",
+      "dual-path framework",
+      "training-free cluster-based routing",
+      "RL-based multi-step routing",
+      "cross-domain complex reasoning",
+      "domain-specific alignment",
+      "out-of-distribution generalization"
+    ],
+    "badges": [
+      "#3 Paper of the day"
+    ],
+    "models_citing": 0,
+    "datasets_citing": 0,
+    "spaces_citing": 0,
+    "collections": [],
+    "analysis": {
+      "motivation": "This work is important as it addresses the challenge of dynamically selecting optimal large language model (LLM) and tool combinations for complex reasoning across multiple domains. The integration of heterogeneous models and tools expands the capabilities of AI agents, but existing approaches fail to fully exploit the performance variations across different combinations.",
+      "problem_formulation": "The paper addresses the problem of optimizing the orchestration of diverse LLMs and external tools for multi-domain reasoning tasks. The challenges include handling high-dimensional optimization, improving out-of-distribution generalization, and leveraging diverse model-tool pairs effectively.",
+      "methodology": "The paper introduces ATLAS (Adaptive Tool-LLM Alignment and Synergistic Invocation), a dual-path framework. The first path employs training-free, cluster-based routing using empirical priors for domain-specific alignment. The second path uses reinforcement learning (RL)-based multi-step routing to explore autonomous trajectories for better generalization to out-of-distribution tasks.",
+      "results": {
+        "key_findings": [
+          "ATLAS outperforms closed-source models like GPT-4o.",
+          "Achieves +10.1% improvement on in-distribution tasks.",
+          "Achieves +13.1% improvement on out-of-distribution tasks."
+        ],
+        "metrics": {
+          "accuracy": "Not mentioned",
+          "F1": "Not mentioned"
+        },
+        "datasets": [
+          "Not mentioned"
+        ],
+        "baselines": [
+          "GPT-4o",
+          "Existing routing methods"
+        ]
+      },
+      "ablations": "Not mentioned",
+      "related_work": "This work improves on previous methods by addressing the limitations of single-model or fixed tool-calling logic systems and introducing a dynamic routing framework capable of leveraging heterogeneous model-tool pairs across domains.",
+      "training_approach": "Reinforcement learning for the multi-step routing path; training-free for the cluster-based routing path.",
+      "limitations": [
+        "Not mentioned"
+      ],
+      "future_work": [
+        "Not mentioned"
+      ],
+      "simple_explanation": "ATLAS is a system that selects and coordinates the best combinations of AI models and tools for solving problems across different domains. It uses a mix of pre-existing knowledge and reinforcement learning to handle tasks both within and outside of its training data.",
+      "example": "Not applicable",
+      "problem_domain": "Natural Language Processing (NLP)",
+      "sub_domain": "Cross-domain Reasoning",
+      "innovation_score": 8,
+      "technical_keywords": [
+        "LLM orchestration",
+        "tool alignment",
+        "reinforcement learning",
+        "cross-domain reasoning",
+        "multi-modal tools"
+      ],
+      "analysis_type": "abstract",
+      "content_length": 1216
+    }
+  },
+  {
+    "id": "2601.04151",
+    "title": "Klear: Unified Multi-Task Audio-Video Joint Generation",
+    "abstract": "Audio-video joint generation has progressed rapidly, yet substantial challenges still remain. Non-commercial approaches still suffer audio-visual asynchrony, poor lip-speech alignment, and unimodal degradation, which can be stemmed from weak audio-visual correspondence modeling, limited generalization, and scarce high-quality dense-caption data. To address these issues, we introduce Klear and delve into three axes--model architecture, training strategy, and data curation. Architecturally, we adopt a single-tower design with unified DiT blocks and an Omni-Full Attention mechanism, achieving tight audio-visual alignment and strong scalability. Training-wise, we adopt a progressive multitask regime--random modality masking to joint optimization across tasks, and a multistage curriculum, yielding robust representations, strengthening A-V aligned world knowledge, and preventing unimodal collapse. For datasets, we present the first large-scale audio-video dataset with dense captions, and introduce a novel automated data-construction pipeline which annotates and filters millions of diverse, high-quality, strictly aligned audio-video-caption triplets. Building on this, Klear scales to large datasets, delivering high-fidelity, semantically and temporally aligned, instruction-following generation in both joint and unimodal settings while generalizing robustly to out-of-distribution scenarios. Across tasks, it substantially outperforms prior methods by a large margin and achieves performance comparable to Veo 3, offering a unified, scalable path toward next-generation audio-video synthesis.",
+    "summary": "Audio-video joint generation has progressed rapidly, yet substantial challenges still remain. Non-commercial approaches still suffer audio-visual asynchrony, poor lip-speech alignment, and unimodal degradation, which can be stemmed from weak audio-visual correspondence modeling, limited generalization, and scarce high-quality dense-caption data. To address these issues, we introduce Klear and delve into three axes--model architecture, training strategy, and data curation. Architecturally, we adopt a single-tower design with unified DiT blocks and an Omni-Full Attention mechanism, achieving tight audio-visual alignment and strong scalability. Training-wise, we adopt a progressive multitask regime--random modality masking to joint optimization across tasks, and a multistage curriculum, yielding robust representations, strengthening A-V aligned world knowledge, and preventing unimodal collapse. For datasets, we present the first large-scale audio-video dataset with dense captions, and introduce a novel automated data-construction pipeline which annotates and filters millions of diverse, high-quality, strictly aligned audio-video-caption triplets. Building on this, Klear scales to large datasets, delivering high-fidelity, semantically and temporally aligned, instruction-following generation in both joint and unimodal settings while generalizing robustly to out-of-distribution scenarios. Across tasks, it substantially outperforms prior methods by a large margin and achieves performance comparable to Veo 3, offering a unified, scalable path toward next-generation audio-video synthesis.",
+    "upvotes": 5,
+    "daily_rank": 4,
+    "published_date": "2026-01-07T18:03:45.000Z",
+    "published_at": "2026-01-07T18:03:45.000Z",
+    "submitted_at": "2026-01-08T01:07:20.425Z",
+    "scraped_at": "2026-01-08T14:48:17.629143",
+    "authors": [
+      "Jun Wang",
+      "Chunyu Qiang",
+      "Yuxin Guo",
+      "Yiran Wang",
+      "Xijuan Zeng",
+      "Chen Zhang",
+      "Pengfei Wan"
+    ],
+    "institutions": [
+      "Kling Team"
+    ],
+    "organization": "Kling Team",
+    "organization_short": "KlingTeam",
+    "arxiv_id": "2601.04151",
+    "arxiv_url": "https://arxiv.org/abs/2601.04151",
+    "pdf_url": "https://arxiv.org/pdf/2601.04151.pdf",
+    "hf_url": "https://huggingface.co/papers/2601.04151",
+    "huggingface_url": "https://huggingface.co/papers/2601.04151",
+    "github_url": "",
+    "project_url": "",
+    "github_stars": 0,
+    "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2601.04151.png",
+    "media_urls": [],
+    "num_comments": 1,
+    "is_author_participating": false,
+    "comments": [],
+    "submitted_by": "taesiri",
+    "ai_summary": "Klear addresses audio-video joint generation challenges through a unified model architecture, progressive multitask training, and large-scale dense-caption data construction, achieving superior alignment and generalization.",
+    "ai_keywords": [
+      "audio-visual correspondence modeling",
+      "DiT blocks",
+      "Omni-Full Attention mechanism",
+      "random modality masking",
+      "multistage curriculum",
+      "unimodal collapse",
+      "dense-caption data",
+      "automated data-construction pipeline",
+      "audio-video joint generation",
+      "instruction-following generation"
+    ],
+    "badges": [],
+    "models_citing": 0,
+    "datasets_citing": 0,
+    "spaces_citing": 0,
+    "collections": [],
+    "analysis": {
+      "motivation": "This work is important as it addresses significant challenges in audio-video joint generation, such as audio-visual asynchrony, poor lip-speech alignment, and unimodal degradation. These challenges stem from weak audio-visual correspondence modeling, limited generalization capabilities, and the lack of high-quality dense-caption datasets.",
+      "problem_formulation": "The paper focuses on solving the problem of generating high-fidelity, semantically and temporally aligned audio-video content in both joint and unimodal settings. Specific challenges include achieving tight audio-visual alignment, preventing unimodal collapse, and generalizing to out-of-distribution scenarios.",
+      "methodology": "The proposed approach, Klear, combines innovations in model architecture, training strategy, and data curation. Architecturally, it employs a single-tower design with unified DiT blocks and an Omni-Full Attention mechanism to enhance audio-visual correspondence and scalability. The training strategy involves progressive multitask learning with random modality masking, joint optimization, and a multistage curriculum. Data curation introduces a large-scale audio-video dataset with dense captions, built using an automated pipeline to annotate and filter millions of high-quality audio-video-caption triplets.",
+      "results": {
+        "key_findings": [
+          "Klear achieves tight audio-visual alignment and strong scalability.",
+          "It generalizes robustly to out-of-distribution scenarios.",
+          "Klear substantially outperforms prior methods and achieves performance comparable to Veo 3."
+        ],
+        "metrics": "Not mentioned",
+        "datasets": "Not mentioned",
+        "baselines": [
+          "Veo 3"
+        ]
+      },
+      "ablations": "Not mentioned",
+      "related_work": "This paper improves upon prior methods by addressing limitations in audio-visual alignment, generalization, and dataset quality. It surpasses previous approaches in performance and achieves results comparable to Veo 3, a state-of-the-art model.",
+      "training_approach": "supervised",
+      "limitations": [
+        "Not explicitly mentioned, but the paper implies reliance on large-scale high-quality datasets, which may pose challenges for scalability to more diverse or low-resource scenarios."
+      ],
+      "future_work": [
+        "Not mentioned"
+      ],
+      "simple_explanation": "Klear is a system that generates synchronized audio and video content by improving how audio and video information are aligned and processed together. It uses advanced techniques in architecture, training, and data collection to achieve this.",
+      "example": "Not applicable",
+      "problem_domain": "Multimodal Learning",
+      "sub_domain": "Audio-Video Joint Generation",
+      "innovation_score": 8,
+      "technical_keywords": [
+        "audio-video alignment",
+        "multimodal generation",
+        "DiT blocks",
+        "Omni-Full Attention",
+        "dense-caption datasets"
+      ],
+      "analysis_type": "abstract",
+      "content_length": 1606
+    }
+  },
+  {
+    "id": "2601.04194",
+    "title": "Choreographing a World of Dynamic Objects",
+    "abstract": "Dynamic objects in our physical 4D (3D + time) world are constantly evolving, deforming, and interacting with other objects, leading to diverse 4D scene dynamics. In this paper, we present a universal generative pipeline, CHORD, for CHOReographing Dynamic objects and scenes and synthesizing this type of phenomena. Traditional rule-based graphics pipelines to create these dynamics are based on category-specific heuristics, yet are labor-intensive and not scalable. Recent learning-based methods typically demand large-scale datasets, which may not cover all object categories in interest. Our approach instead inherits the universality from the video generative models by proposing a distillation-based pipeline to extract the rich Lagrangian motion information hidden in the Eulerian representations of 2D videos. Our method is universal, versatile, and category-agnostic. We demonstrate its effectiveness by conducting experiments to generate a diverse range of multi-body 4D dynamics, show its advantage compared to existing methods, and demonstrate its applicability in generating robotics manipulation policies. Project page: https://yanzhelyu.github.io/chord",
+    "summary": "Dynamic objects in our physical 4D (3D + time) world are constantly evolving, deforming, and interacting with other objects, leading to diverse 4D scene dynamics. In this paper, we present a universal generative pipeline, CHORD, for CHOReographing Dynamic objects and scenes and synthesizing this type of phenomena. Traditional rule-based graphics pipelines to create these dynamics are based on category-specific heuristics, yet are labor-intensive and not scalable. Recent learning-based methods typically demand large-scale datasets, which may not cover all object categories in interest. Our approach instead inherits the universality from the video generative models by proposing a distillation-based pipeline to extract the rich Lagrangian motion information hidden in the Eulerian representations of 2D videos. Our method is universal, versatile, and category-agnostic. We demonstrate its effectiveness by conducting experiments to generate a diverse range of multi-body 4D dynamics, show its advantage compared to existing methods, and demonstrate its applicability in generating robotics manipulation policies. Project page: https://yanzhelyu.github.io/chord",
+    "upvotes": 4,
+    "daily_rank": 5,
+    "published_date": "2026-01-07T18:59:40.000Z",
+    "published_at": "2026-01-07T18:59:40.000Z",
+    "submitted_at": "2026-01-08T00:15:39.806Z",
+    "scraped_at": "2026-01-08T14:48:17.629168",
+    "authors": [
+      "Yanzhe Lyu",
+      "Chen Geng",
+      "Karthik Dharmarajan",
+      "Yunzhi Zhang",
+      "Hadi Alzayer",
+      "Shangzhe Wu",
+      "Jiajun Wu"
+    ],
+    "institutions": [
+      ""
+    ],
+    "organization": "",
+    "organization_short": "",
+    "arxiv_id": "2601.04194",
+    "arxiv_url": "https://arxiv.org/abs/2601.04194",
+    "pdf_url": "https://arxiv.org/pdf/2601.04194.pdf",
+    "hf_url": "https://huggingface.co/papers/2601.04194",
+    "huggingface_url": "https://huggingface.co/papers/2601.04194",
+    "github_url": "",
+    "project_url": "https://yanzhelyu.github.io/chord/",
+    "github_stars": 0,
+    "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2601.04194.png",
+    "media_urls": [
+      "https://cdn-uploads.huggingface.co/production/uploads/6039478ab3ecf716b1a5fd4d/e4m-6HYTsPup5SkMsApV4.mp4"
+    ],
+    "num_comments": 0,
+    "is_author_participating": false,
+    "comments": [],
+    "submitted_by": "taesiri",
+    "ai_summary": "CHORD is a universal generative framework that extracts Lagrangian motion information from Eulerian video representations to synthesize diverse 4D dynamic scenes without requiring category-specific rules or large datasets.",
+    "ai_keywords": [
+      "video generative models",
+      "Lagrangian motion",
+      "Eulerian representations",
+      "distillation-based pipeline",
+      "4D dynamic scenes",
+      "multi-body dynamics",
+      "robotics manipulation policies"
+    ],
+    "badges": [],
+    "models_citing": 0,
+    "datasets_citing": 0,
+    "spaces_citing": 0,
+    "collections": [],
+    "analysis": {
+      "motivation": "This work is important because it addresses the challenge of creating realistic, dynamic 4D (3D + time) scenes of objects that evolve, deform, and interact over time. Traditional rule-based methods are labor-intensive and category-specific, while existing learning-based methods require large-scale datasets that may not generalize to all categories. The proposed approach aims to overcome these limitations by providing a universal, category-agnostic generative model.",
+      "problem_formulation": "The paper focuses on the problem of synthesizing diverse 4D scene dynamics of objects, capturing their interactions and deformations over time. The main challenges include the scalability of traditional graphics pipelines, the data-hungry nature of learning-based methods, and the need for a universal and category-agnostic approach to model such dynamics.",
+      "methodology": "The paper introduces CHORD, a generative pipeline that utilizes a distillation-based approach to extract Lagrangian motion information from Eulerian representations in 2D videos. By leveraging video generative models, the method avoids the need for large-scale datasets and category-specific heuristics. The pipeline is designed to generate multi-body 4D dynamics and is versatile enough to be applied to robotics manipulation policy generation.",
+      "results": {
+        "key_findings": [
+          "CHORD effectively generates a diverse range of multi-body 4D dynamics.",
+          "It outperforms existing methods in synthesizing dynamic scenes.",
+          "The method can be applied to robotics manipulation policy generation."
+        ],
+        "metrics": "Not mentioned",
+        "datasets": "Not mentioned",
+        "baselines": "Not mentioned"
+      },
+      "ablations": "Not mentioned",
+      "related_work": "The paper improves on traditional rule-based graphics pipelines by eliminating the need for labor-intensive, category-specific heuristics. It also advances beyond learning-based methods by reducing the dependency on large-scale datasets and providing a universal, category-agnostic solution.",
+      "training_approach": "Not mentioned",
+      "limitations": [
+        "Specific evaluation metrics are not mentioned, making it difficult to gauge quantitative performance.",
+        "The datasets and baselines used for comparison are not detailed, limiting the reproducibility of the results."
+      ],
+      "future_work": [
+        "Expanding the applicability of CHORD to more complex dynamic scenes.",
+        "Exploring the integration of CHORD with other robotics and simulation frameworks."
+      ],
+      "simple_explanation": "This paper proposes a new method called CHORD to create realistic animations of objects that move, deform, and interact over time, without relying on large datasets or detailed rules. It uses information from videos to learn how objects behave and can even help robots learn how to manipulate objects.",
+      "example": "Not applicable",
+      "problem_domain": "Computer Vision",
+      "sub_domain": "Video Generation",
+      "innovation_score": 8,
+      "technical_keywords": [
+        "4D scene dynamics",
+        "generative pipeline",
+        "video generative models",
+        "Lagrangian motion",
+        "Eulerian representation"
+      ],
+      "analysis_type": "abstract",
+      "content_length": 1167
+    }
+  },
+  {
+    "id": "2601.03471",
+    "title": "EpiQAL: Benchmarking Large Language Models in Epidemiological Question Answering for Enhanced Alignment and Reasoning",
+    "abstract": "Reliable epidemiological reasoning requires synthesizing study evidence to infer disease burden, transmission dynamics, and intervention effects at the population level. Existing medical question answering benchmarks primarily emphasize clinical knowledge or patient-level reasoning, yet few systematically evaluate evidence-grounded epidemiological inference. We present EpiQAL, the first diagnostic benchmark for epidemiological question answering across diverse diseases, comprising three subsets built from open-access literature. The subsets respectively evaluate text-grounded factual recall, multi-step inference linking document evidence with epidemiological principles, and conclusion reconstruction with the Discussion section withheld. Construction combines expert-designed taxonomy guidance, multi-model verification, and retrieval-based difficulty control. Experiments on ten open models reveal that current LLMs show limited performance on epidemiological reasoning, with multi-step inference posing the greatest challenge. Model rankings shift across subsets, and scale alone does not predict success. Chain-of-Thought prompting benefits multi-step inference but yields mixed results elsewhere. EpiQAL provides fine-grained diagnostic signals for evidence grounding, inferential reasoning, and conclusion reconstruction.",
+    "summary": "Reliable epidemiological reasoning requires synthesizing study evidence to infer disease burden, transmission dynamics, and intervention effects at the population level. Existing medical question answering benchmarks primarily emphasize clinical knowledge or patient-level reasoning, yet few systematically evaluate evidence-grounded epidemiological inference. We present EpiQAL, the first diagnostic benchmark for epidemiological question answering across diverse diseases, comprising three subsets built from open-access literature. The subsets respectively evaluate text-grounded factual recall, multi-step inference linking document evidence with epidemiological principles, and conclusion reconstruction with the Discussion section withheld. Construction combines expert-designed taxonomy guidance, multi-model verification, and retrieval-based difficulty control. Experiments on ten open models reveal that current LLMs show limited performance on epidemiological reasoning, with multi-step inference posing the greatest challenge. Model rankings shift across subsets, and scale alone does not predict success. Chain-of-Thought prompting benefits multi-step inference but yields mixed results elsewhere. EpiQAL provides fine-grained diagnostic signals for evidence grounding, inferential reasoning, and conclusion reconstruction.",
+    "upvotes": 4,
+    "daily_rank": 6,
+    "published_date": "2026-01-06T23:49:10.000Z",
+    "published_at": "2026-01-06T23:49:10.000Z",
+    "submitted_at": "2026-01-08T01:12:19.381Z",
+    "scraped_at": "2026-01-08T14:48:17.629193",
+    "authors": [
+      "Mingyang Wei",
+      "Dehai Min",
+      "Zewen Liu",
+      "Yuzhang Xie",
+      "Guanchen Wu",
+      "Carl Yang",
+      "Max S. Y. Lau",
+      "Qi He",
+      "Lu Cheng",
+      "Wei Jin"
+    ],
+    "institutions": [
+      ""
+    ],
+    "organization": "",
+    "organization_short": "",
+    "arxiv_id": "2601.03471",
+    "arxiv_url": "https://arxiv.org/abs/2601.03471",
+    "pdf_url": "https://arxiv.org/pdf/2601.03471.pdf",
+    "hf_url": "https://huggingface.co/papers/2601.03471",
+    "huggingface_url": "https://huggingface.co/papers/2601.03471",
+    "github_url": "",
+    "project_url": "",
+    "github_stars": 0,
+    "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2601.03471.png",
+    "media_urls": [],
+    "num_comments": 1,
+    "is_author_participating": false,
+    "comments": [],
+    "submitted_by": "ZhishanQ",
+    "ai_summary": "EpiQAL presents a novel benchmark for evaluating epidemiological reasoning in language models through three distinct subsets measuring factual recall, multi-step inference, and conclusion reconstruction from scientific literature.",
+    "ai_keywords": [
+      "epidemiological question answering",
+      "diagnostic benchmark",
+      "evidence-grounded inference",
+      "multi-step inference",
+      "chain-of-thought prompting"
+    ],
+    "badges": [],
+    "models_citing": 0,
+    "datasets_citing": 0,
+    "spaces_citing": 0,
+    "collections": [],
+    "analysis": {
+      "motivation": "This work is important because it addresses a gap in evaluating large language models (LLMs) for epidemiological reasoning, a critical area for public health decision-making. Unlike existing benchmarks that focus on clinical or patient-level knowledge, EpiQAL targets reasoning at the population level, encompassing disease burden, transmission dynamics, and intervention effects.",
+      "problem_formulation": "The paper aims to develop a benchmark, EpiQAL, for assessing the ability of LLMs to perform evidence-grounded epidemiological reasoning. Challenges include the need for multi-step inference, linking textual evidence with epidemiological principles, and reconstructing conclusions based on incomplete information.",
+      "methodology": "The authors construct EpiQAL, a benchmark comprising three subsets—text-grounded factual recall, multi-step inference, and conclusion reconstruction. The benchmark is built using expert-designed taxonomy guidance, multi-model verification, and retrieval-based difficulty control. Experiments evaluate ten open models using fine-grained diagnostic signals such as Chain-of-Thought prompting.",
+      "results": {
+        "key_findings": [
+          "Current LLMs show limited performance on epidemiological reasoning.",
+          "Multi-step inference is the most challenging subset for models.",
+          "Model rankings vary across subsets, and larger model scale does not consistently predict success."
+        ],
+        "metrics": {
+          "accuracy": "Not mentioned",
+          "F1": "Not mentioned"
+        },
+        "datasets": [
+          "EpiQAL Subsets (text-grounded factual recall, multi-step inference, conclusion reconstruction)"
+        ],
+        "baselines": [
+          "Ten open models (specific names not mentioned)"
+        ]
+      },
+      "ablations": "Chain-of-Thought prompting improves multi-step inference but has mixed results for other subsets. No further ablation studies are mentioned.",
+      "related_work": "This work improves on prior medical question answering benchmarks by focusing specifically on epidemiological reasoning, a domain not systematically evaluated before. Existing benchmarks primarily emphasize clinical knowledge or patient-level reasoning.",
+      "training_approach": "Not mentioned",
+      "limitations": [
+        "Limited performance of current models on multi-step epidemiological inference.",
+        "Scale of models does not consistently predict success, indicating gaps in reasoning capabilities."
+      ],
+      "future_work": [
+        "Improving LLMs for handling multi-step epidemiological inference.",
+        "Exploring new prompting strategies or fine-tuning methods for epidemiological reasoning."
+      ],
+      "simple_explanation": "The paper introduces a benchmark, EpiQAL, to test how well large language models can reason about epidemiology. It focuses on synthesizing evidence about diseases and interventions, showing that current models struggle with complex reasoning tasks.",
+      "example": "Not applicable",
+      "problem_domain": "Natural Language Processing",
+      "sub_domain": "Question Answering",
+      "innovation_score": 8,
+      "technical_keywords": [
+        "epidemiological reasoning",
+        "benchmarking",
+        "large language models",
+        "multi-step inference",
+        "Chain-of-Thought prompting"
+      ],
+      "analysis_type": "abstract",
+      "content_length": 1335
+    }
+  },
+  {
+    "id": "2601.00423",
+    "title": "E-GRPO: High Entropy Steps Drive Effective Reinforcement Learning for Flow Models",
+    "abstract": "Recent reinforcement learning has enhanced the flow matching models on human preference alignment. While stochastic sampling enables the exploration of denoising directions, existing methods which optimize over multiple denoising steps suffer from sparse and ambiguous reward signals. We observe that the high entropy steps enable more efficient and effective exploration while the low entropy steps result in undistinguished roll-outs. To this end, we propose E-GRPO, an entropy aware Group Relative Policy Optimization to increase the entropy of SDE sampling steps. Since the integration of stochastic differential equations suffer from ambiguous reward signals due to stochasticity from multiple steps, we specifically merge consecutive low entropy steps to formulate one high entropy step for SDE sampling, while applying ODE sampling on other steps. Building upon this, we introduce multi-step group normalized advantage, which computes group-relative advantages within samples sharing the same consolidated SDE denoising step. Experimental results on different reward settings have demonstrated the effectiveness of our methods.",
+    "summary": "Recent reinforcement learning has enhanced the flow matching models on human preference alignment. While stochastic sampling enables the exploration of denoising directions, existing methods which optimize over multiple denoising steps suffer from sparse and ambiguous reward signals. We observe that the high entropy steps enable more efficient and effective exploration while the low entropy steps result in undistinguished roll-outs. To this end, we propose E-GRPO, an entropy aware Group Relative Policy Optimization to increase the entropy of SDE sampling steps. Since the integration of stochastic differential equations suffer from ambiguous reward signals due to stochasticity from multiple steps, we specifically merge consecutive low entropy steps to formulate one high entropy step for SDE sampling, while applying ODE sampling on other steps. Building upon this, we introduce multi-step group normalized advantage, which computes group-relative advantages within samples sharing the same consolidated SDE denoising step. Experimental results on different reward settings have demonstrated the effectiveness of our methods.",
+    "upvotes": 3,
+    "daily_rank": 7,
+    "published_date": "2026-01-01T18:27:32.000Z",
+    "published_at": "2026-01-01T18:27:32.000Z",
+    "submitted_at": "2026-01-08T00:50:19.192Z",
+    "scraped_at": "2026-01-08T14:48:17.629218",
+    "authors": [
+      "Shengjun Zhang",
+      "Zhang Zhang",
+      "Chensheng Dai",
+      "Yueqi Duan"
+    ],
+    "institutions": [
+      "Tsinghua University"
+    ],
+    "organization": "Tsinghua University",
+    "organization_short": "Tsinghua",
+    "arxiv_id": "2601.00423",
+    "arxiv_url": "https://arxiv.org/abs/2601.00423",
+    "pdf_url": "https://arxiv.org/pdf/2601.00423.pdf",
+    "hf_url": "https://huggingface.co/papers/2601.00423",
+    "huggingface_url": "https://huggingface.co/papers/2601.00423",
+    "github_url": "https://github.com/shengjun-zhang/VisualGRPO",
+    "project_url": "",
+    "github_stars": 11,
+    "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2601.00423.png",
+    "media_urls": [],
+    "num_comments": 1,
+    "is_author_participating": true,
+    "comments": [],
+    "submitted_by": "zhangsj0722",
+    "ai_summary": "Entropy-aware policy optimization method for reinforcement learning in flow matching models that improves exploration through SDE and ODE sampling strategies.",
+    "ai_keywords": [
+      "flow matching models",
+      "reinforcement learning",
+      "stochastic sampling",
+      "denoising directions",
+      "reward signals",
+      "entropy awareness",
+      "Group Relative Policy Optimization",
+      "stochastic differential equations",
+      "ordinary differential equations",
+      "SDE sampling",
+      "ODE sampling",
+      "multi-step group normalized advantage"
+    ],
+    "badges": [],
+    "models_citing": 0,
+    "datasets_citing": 0,
+    "spaces_citing": 0,
+    "collections": [],
+    "analysis": {
+      "motivation": "This work addresses the challenge of sparse and ambiguous reward signals in optimizing flow matching models for human preference alignment in reinforcement learning. It aims to enhance exploration efficiency and effectiveness by leveraging high entropy steps.",
+      "problem_formulation": "The problem involves optimizing flow matching models in reinforcement learning settings where sparse and ambiguous reward signals hinder effective exploration. Specifically, the integration of stochastic differential equations (SDEs) across multiple denoising steps introduces stochasticity and ambiguous rewards.",
+      "methodology": "The paper introduces E-GRPO, which increases the entropy of SDE sampling steps by merging consecutive low entropy steps into a single high entropy step. Additionally, it employs ODE sampling for other steps. A multi-step group normalized advantage is proposed to compute group-relative advantages within samples sharing the same consolidated SDE denoising step.",
+      "results": {
+        "key_findings": [
+          "High entropy steps enable more efficient and effective exploration.",
+          "The proposed E-GRPO method outperforms existing methods under different reward settings.",
+          "Group-relative advantages improve optimization within flow matching models."
+        ],
+        "metrics": "Not mentioned",
+        "datasets": "Not mentioned",
+        "baselines": "Not mentioned"
+      },
+      "ablations": "Not mentioned",
+      "related_work": "The paper builds on recent reinforcement learning methods for flow matching models and addresses their limitations by improving exploration efficiency through high entropy steps. Specific prior methods are not mentioned.",
+      "training_approach": "Not mentioned",
+      "limitations": [
+        "Sparse details on experimental datasets and baselines.",
+        "Potential dependency on specific reward settings, which may limit generalizability."
+      ],
+      "future_work": [
+        "Further exploration of the impact of entropy-aware sampling on more diverse datasets.",
+        "Investigation of scalability and generalizability to other reinforcement learning domains."
+      ],
+      "simple_explanation": "The paper proposes a method to make reinforcement learning models explore better by combining low entropy steps into high entropy steps, which leads to more effective learning and better results.",
+      "example": "Not applicable",
+      "problem_domain": "Reinforcement Learning",
+      "sub_domain": "Flow Matching Models",
+      "innovation_score": 7,
+      "technical_keywords": [
+        "entropy-aware sampling",
+        "SDE sampling",
+        "flow matching models",
+        "reinforcement learning",
+        "group-relative advantages"
+      ],
+      "analysis_type": "abstract",
+      "content_length": 1134
+    }
+  },
+  {
+    "id": "2601.04171",
+    "title": "Agentic Rubrics as Contextual Verifiers for SWE Agents",
+    "abstract": "Verification is critical for improving agents: it provides the reward signal for Reinforcement Learning and enables inference-time gains through Test-Time Scaling (TTS). Despite its importance, verification in software engineering (SWE) agent settings often relies on code execution, which can be difficult to scale due to environment setup overhead. Scalable alternatives such as patch classifiers and heuristic methods exist, but they are less grounded in codebase context and harder to interpret. To this end, we explore Agentic Rubrics: an expert agent interacts with the repository to create a context-grounded rubric checklist, and candidate patches are then scored against it without requiring test execution. On SWE-Bench Verified under parallel TTS evaluation, Agentic Rubrics achieve a score of 54.2% on Qwen3-Coder-30B-A3B and 40.6% on Qwen3-32B, with at least a +3.5 percentage-point gain over the strongest baseline in our comparison set. We further analyze rubric behavior, showing that rubric scores are consistent with ground-truth tests while also flagging issues that tests do not capture. Our ablations show that agentic context gathering is essential for producing codebase-specific, unambiguous criteria. Together, these results suggest that Agentic Rubrics provide an efficient, scalable, and granular verification signal for SWE agents.",
+    "summary": "Verification is critical for improving agents: it provides the reward signal for Reinforcement Learning and enables inference-time gains through Test-Time Scaling (TTS). Despite its importance, verification in software engineering (SWE) agent settings often relies on code execution, which can be difficult to scale due to environment setup overhead. Scalable alternatives such as patch classifiers and heuristic methods exist, but they are less grounded in codebase context and harder to interpret. To this end, we explore Agentic Rubrics: an expert agent interacts with the repository to create a context-grounded rubric checklist, and candidate patches are then scored against it without requiring test execution. On SWE-Bench Verified under parallel TTS evaluation, Agentic Rubrics achieve a score of 54.2% on Qwen3-Coder-30B-A3B and 40.6% on Qwen3-32B, with at least a +3.5 percentage-point gain over the strongest baseline in our comparison set. We further analyze rubric behavior, showing that rubric scores are consistent with ground-truth tests while also flagging issues that tests do not capture. Our ablations show that agentic context gathering is essential for producing codebase-specific, unambiguous criteria. Together, these results suggest that Agentic Rubrics provide an efficient, scalable, and granular verification signal for SWE agents.",
+    "upvotes": 2,
+    "daily_rank": 8,
+    "published_date": "2026-01-07T18:38:23.000Z",
+    "published_at": "2026-01-07T18:38:23.000Z",
+    "submitted_at": "2026-01-08T01:09:10.323Z",
+    "scraped_at": "2026-01-08T14:48:17.629258",
+    "authors": [
+      "Mohit Raghavendra",
+      "Anisha Gunjal",
+      "Bing Liu",
+      "Yunzhong He"
+    ],
+    "institutions": [
+      "Scale AI"
+    ],
+    "organization": "Scale AI",
+    "organization_short": "ScaleAI",
+    "arxiv_id": "2601.04171",
+    "arxiv_url": "https://arxiv.org/abs/2601.04171",
+    "pdf_url": "https://arxiv.org/pdf/2601.04171.pdf",
+    "hf_url": "https://huggingface.co/papers/2601.04171",
+    "huggingface_url": "https://huggingface.co/papers/2601.04171",
+    "github_url": "",
+    "project_url": "",
+    "github_stars": 0,
+    "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2601.04171.png",
+    "media_urls": [],
+    "num_comments": 1,
+    "is_author_participating": false,
+    "comments": [],
+    "submitted_by": "taesiri",
+    "ai_summary": "Agentic Rubrics enable efficient and scalable verification for software engineering agents by creating context-aware checklists that outperform traditional methods while maintaining interpretability.",
+    "ai_keywords": [
+      "Reinforcement Learning",
+      "Test-Time Scaling",
+      "software engineering agents",
+      "patch classifiers",
+      "heuristic methods",
+      "agentic context gathering",
+      "codebase-specific criteria"
+    ],
+    "badges": [],
+    "models_citing": 0,
+    "datasets_citing": 0,
+    "spaces_citing": 0,
+    "collections": [],
+    "analysis": {
+      "motivation": "Verification in software engineering agent settings is crucial for reinforcement learning reward signals and inference-time gains but is often limited by scalability challenges in code execution-based approaches. This paper addresses the need for scalable, interpretable, and context-grounded verification methods.",
+      "problem_formulation": "The problem is developing a scalable and granular verification signal for SWE agents that does not rely on code execution, which is often unscalable due to environment setup overhead. Challenges include ensuring context relevance, interpretability, and alignment with ground-truth tests.",
+      "methodology": "The paper introduces Agentic Rubrics, where an expert agent interacts with the code repository to produce a rubric checklist grounded in the codebase context. Candidate patches are scored against this rubric without requiring test execution. Evaluation is conducted on SWE-Bench Verified under parallel Test-Time Scaling (TTS).",
+      "results": {
+        "key_findings": [
+          "Agentic Rubrics achieve a score of 54.2% on Qwen3-Coder-30B-A3B and 40.6% on Qwen3-32B.",
+          "There is at least a +3.5 percentage-point gain over the strongest baseline in the comparison set.",
+          "Rubric scores are consistent with ground-truth tests while flagging additional issues missed by tests."
+        ],
+        "metrics": {
+          "score": "54.2% on Qwen3-Coder-30B-A3B",
+          "score_gain": "+3.5 percentage points over baseline"
+        },
+        "datasets": [
+          "SWE-Bench Verified"
+        ],
+        "baselines": [
+          "Patch classifiers",
+          "Heuristic methods"
+        ]
+      },
+      "ablations": "Agentic context gathering was found essential for producing codebase-specific, unambiguous criteria. Specific ablation results are not mentioned.",
+      "related_work": "This work improves upon patch classifiers and heuristic methods by grounding verification in the codebase context and enhancing interpretability.",
+      "training_approach": "Not mentioned",
+      "limitations": [
+        "Scalability beyond the tested benchmarks is not discussed.",
+        "Specifics of rubric generation for highly complex codebases are not explored."
+      ],
+      "future_work": [
+        "Exploring scalability to larger or more diverse repositories.",
+        "Improving the rubric generation process for more granular criteria."
+      ],
+      "simple_explanation": "Agentic Rubrics allow an expert agent to create a checklist for code patches based on the context of the repository. This enables efficient verification without needing to execute the code.",
+      "example": "A SWE agent proposes a patch to optimize a sorting function. Instead of running tests, the agent scores the patch against a rubric that checks for adherence to coding standards, compatibility with existing modules, and performance improvements.",
+      "problem_domain": "Software Engineering",
+      "sub_domain": "Agent Verification",
+      "innovation_score": 8,
+      "technical_keywords": [
+        "Agentic Rubrics",
+        "Test-Time Scaling",
+        "Verification",
+        "SWE agents",
+        "Scalability"
+      ],
+      "analysis_type": "abstract",
+      "content_length": 1359
+    }
+  },
+  {
+    "id": "2601.03699",
+    "title": "RedBench: A Universal Dataset for Comprehensive Red Teaming of Large Language Models",
+    "abstract": "As large language models (LLMs) become integral to safety-critical applications, ensuring their robustness against adversarial prompts is paramount. However, existing red teaming datasets suffer from inconsistent risk categorizations, limited domain coverage, and outdated evaluations, hindering systematic vulnerability assessments. To address these challenges, we introduce RedBench, a universal dataset aggregating 37 benchmark datasets from leading conferences and repositories, comprising 29,362 samples across attack and refusal prompts. RedBench employs a standardized taxonomy with 22 risk categories and 19 domains, enabling consistent and comprehensive evaluations of LLM vulnerabilities. We provide a detailed analysis of existing datasets, establish baselines for modern LLMs, and open-source the dataset and evaluation code. Our contributions facilitate robust comparisons, foster future research, and promote the development of secure and reliable LLMs for real-world deployment. Code: https://github.com/knoveleng/redeval",
+    "summary": "As large language models (LLMs) become integral to safety-critical applications, ensuring their robustness against adversarial prompts is paramount. However, existing red teaming datasets suffer from inconsistent risk categorizations, limited domain coverage, and outdated evaluations, hindering systematic vulnerability assessments. To address these challenges, we introduce RedBench, a universal dataset aggregating 37 benchmark datasets from leading conferences and repositories, comprising 29,362 samples across attack and refusal prompts. RedBench employs a standardized taxonomy with 22 risk categories and 19 domains, enabling consistent and comprehensive evaluations of LLM vulnerabilities. We provide a detailed analysis of existing datasets, establish baselines for modern LLMs, and open-source the dataset and evaluation code. Our contributions facilitate robust comparisons, foster future research, and promote the development of secure and reliable LLMs for real-world deployment. Code: https://github.com/knoveleng/redeval",
+    "upvotes": 2,
+    "daily_rank": 9,
+    "published_date": "2026-01-07T08:34:17.000Z",
+    "published_at": "2026-01-07T08:34:17.000Z",
+    "submitted_at": "2026-01-08T00:57:23.803Z",
+    "scraped_at": "2026-01-08T14:48:17.629291",
+    "authors": [
+      "Quy-Anh Dang",
+      "Chris Ngo",
+      "Truong-Son Hy"
+    ],
+    "institutions": [
+      "Knovel Engineering"
+    ],
+    "organization": "Knovel Engineering",
+    "organization_short": "knoveleng",
+    "arxiv_id": "2601.03699",
+    "arxiv_url": "https://arxiv.org/abs/2601.03699",
+    "pdf_url": "https://arxiv.org/pdf/2601.03699.pdf",
+    "hf_url": "https://huggingface.co/papers/2601.03699",
+    "huggingface_url": "https://huggingface.co/papers/2601.03699",
+    "github_url": "https://github.com/knoveleng/redeval",
+    "project_url": "",
+    "github_stars": 0,
+    "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2601.03699.png",
+    "media_urls": [],
+    "num_comments": 1,
+    "is_author_participating": true,
+    "comments": [],
+    "submitted_by": "quyanh",
+    "ai_summary": "RedBench presents a unified dataset with standardized risk categorization for evaluating LLM vulnerabilities across multiple domains and attack types.",
+    "ai_keywords": [
+      "large language models",
+      "adversarial prompts",
+      "red teaming datasets",
+      "benchmark datasets",
+      "risk categorizations",
+      "domain coverage",
+      "standardized taxonomy",
+      "attack prompts",
+      "refusal prompts"
+    ],
+    "badges": [],
+    "models_citing": 0,
+    "datasets_citing": 0,
+    "spaces_citing": 0,
+    "collections": [],
+    "analysis": {
+      "motivation": "Large language models (LLMs) are increasingly deployed in safety-critical applications, necessitating rigorous evaluations of their robustness against adversarial prompts. Existing red teaming datasets lack consistency in risk categorizations, have limited domain coverage, and rely on outdated evaluations, which hinder systematic vulnerability assessments.",
+      "problem_formulation": "The paper aims to address the inconsistent and limited nature of current red teaming datasets by creating a universal dataset, RedBench, that aggregates diverse benchmarks and employs standardized taxonomies to comprehensively evaluate LLM vulnerabilities.",
+      "methodology": "The authors aggregate 37 benchmark datasets comprising 29,362 samples of attack and refusal prompts, and categorize them using a standardized taxonomy of 22 risk categories and 19 domains. They analyze existing datasets, establish baselines for modern LLMs, and open-source both the dataset and evaluation code to facilitate robust vulnerability assessments.",
+      "results": {
+        "key_findings": [
+          "RedBench combines 37 datasets into a unified format with 22 standardized risk categories.",
+          "Modern LLMs evaluated with RedBench demonstrate varying vulnerabilities across domains and risk types.",
+          "Open-sourcing the dataset and code enables consistent comparisons and promotes future research."
+        ],
+        "metrics": "Not mentioned",
+        "datasets": [
+          "Aggregated dataset from 37 sources",
+          "Individual benchmarks not explicitly listed"
+        ],
+        "baselines": "Not mentioned"
+      },
+      "ablations": "Not mentioned",
+      "related_work": "The paper improves on prior red teaming datasets by addressing inconsistencies in risk categorizations, expanding domain coverage, and updating evaluations. Specific previous datasets or papers are not explicitly mentioned.",
+      "training_approach": "Not mentioned",
+      "limitations": [
+        "The dataset may not cover all emerging domains or risk categories.",
+        "Performance metrics and baseline comparisons are not explicitly detailed in the abstract."
+      ],
+      "future_work": [
+        "Expand the dataset to cover additional domains and risk categories.",
+        "Develop more precise metrics and baselines for evaluating LLM robustness."
+      ],
+      "simple_explanation": "The authors created RedBench—a dataset combining 37 benchmarks—to evaluate vulnerabilities in large language models using consistent risk and domain categorizations. This helps ensure LLMs are robust and safe for real-world applications.",
+      "example": "Not applicable",
+      "problem_domain": "Natural Language Processing",
+      "sub_domain": "Adversarial Robustness and Red Teaming",
+      "innovation_score": 8,
+      "technical_keywords": [
+        "red teaming",
+        "large language models",
+        "adversarial prompts",
+        "robustness evaluation",
+        "taxonomy"
+      ],
+      "analysis_type": "abstract",
+      "content_length": 1036
+    }
+  },
+  {
+    "id": "2601.02075",
+    "title": "MDAgent2: Large Language Model for Code Generation and Knowledge Q&A in Molecular Dynamics",
+    "abstract": "Molecular dynamics (MD) simulations are essential for understanding atomic-scale behaviors in materials science, yet writing LAMMPS scripts remains highly specialized and time-consuming tasks. Although LLMs show promise in code generation and domain-specific question answering, their performance in MD scenarios is limited by scarce domain data, the high deployment cost of state-of-the-art LLMs, and low code executability. Building upon our prior MDAgent, we present MDAgent2, the first end-to-end framework capable of performing both knowledge Q&A and code generation within the MD domain. We construct a domain-specific data-construction pipeline that yields three high-quality datasets spanning MD knowledge, question answering, and code generation. Based on these datasets, we adopt a three stage post-training strategy--continued pre-training (CPT), supervised fine-tuning (SFT), and reinforcement learning (RL)--to train two domain-adapted models, MD-Instruct and MD-Code. Furthermore, we introduce MD-GRPO, a closed-loop RL method that leverages simulation outcomes as reward signals and recycles low-reward trajectories for continual refinement. We further build MDAgent2-RUNTIME, a deployable multi-agent system that integrates code generation, execution, evaluation, and self-correction. Together with MD-EvalBench proposed in this work, the first benchmark for LAMMPS code generation and question answering, our models and system achieve performance surpassing several strong baselines.This work systematically demonstrates the adaptability and generalization capability of large language models in industrial simulation tasks, laying a methodological foundation for automatic code generation in AI for Science and industrial-scale simulations. URL: https://github.com/FredericVAN/PKU_MDAgent2",
+    "summary": "Molecular dynamics (MD) simulations are essential for understanding atomic-scale behaviors in materials science, yet writing LAMMPS scripts remains highly specialized and time-consuming tasks. Although LLMs show promise in code generation and domain-specific question answering, their performance in MD scenarios is limited by scarce domain data, the high deployment cost of state-of-the-art LLMs, and low code executability. Building upon our prior MDAgent, we present MDAgent2, the first end-to-end framework capable of performing both knowledge Q&A and code generation within the MD domain. We construct a domain-specific data-construction pipeline that yields three high-quality datasets spanning MD knowledge, question answering, and code generation. Based on these datasets, we adopt a three stage post-training strategy--continued pre-training (CPT), supervised fine-tuning (SFT), and reinforcement learning (RL)--to train two domain-adapted models, MD-Instruct and MD-Code. Furthermore, we introduce MD-GRPO, a closed-loop RL method that leverages simulation outcomes as reward signals and recycles low-reward trajectories for continual refinement. We further build MDAgent2-RUNTIME, a deployable multi-agent system that integrates code generation, execution, evaluation, and self-correction. Together with MD-EvalBench proposed in this work, the first benchmark for LAMMPS code generation and question answering, our models and system achieve performance surpassing several strong baselines.This work systematically demonstrates the adaptability and generalization capability of large language models in industrial simulation tasks, laying a methodological foundation for automatic code generation in AI for Science and industrial-scale simulations. URL: https://github.com/FredericVAN/PKU_MDAgent2",
+    "upvotes": 2,
+    "daily_rank": 10,
+    "published_date": "2026-01-05T12:56:51.000Z",
+    "published_at": "2026-01-05T12:56:51.000Z",
+    "submitted_at": "2026-01-08T00:16:06.121Z",
+    "scraped_at": "2026-01-08T14:48:17.629319",
+    "authors": [
+      "Zhuofan Shi",
+      "Hubao A",
+      "Yufei Shao",
+      "Mengyan Dai",
+      "Yadong Yu",
+      "Pan Xiang",
+      "Dongliang Huang",
+      "Hongxu An",
+      "Chunxiao Xin",
+      "Haiyang Shen",
+      "Zhenyu Wang",
+      "Yunshan Na",
+      "Gang Huang",
+      "Xiang Jing"
+    ],
+    "institutions": [
+      "Peking University"
+    ],
+    "organization": "Peking University",
+    "organization_short": "PekingUniversity",
+    "arxiv_id": "2601.02075",
+    "arxiv_url": "https://arxiv.org/abs/2601.02075",
+    "pdf_url": "https://arxiv.org/pdf/2601.02075.pdf",
+    "hf_url": "https://huggingface.co/papers/2601.02075",
+    "huggingface_url": "https://huggingface.co/papers/2601.02075",
+    "github_url": "",
+    "project_url": "",
+    "github_stars": 0,
+    "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2601.02075.png",
+    "media_urls": [],
+    "num_comments": 1,
+    "is_author_participating": true,
+    "comments": [],
+    "submitted_by": "FredericFan",
+    "ai_summary": "MDAgent2 enables automated molecular dynamics code generation and question answering through domain-adapted language models and a multi-agent runtime system.",
+    "ai_keywords": [
+      "LAMMPS",
+      "molecular dynamics",
+      "code generation",
+      "question answering",
+      "continued pre-training",
+      "supervised fine-tuning",
+      "reinforcement learning",
+      "MD-Instruct",
+      "MD-Code",
+      "MD-GRPO",
+      "MDAgent2",
+      "MD-EvalBench"
+    ],
+    "badges": [],
+    "models_citing": 0,
+    "datasets_citing": 0,
+    "spaces_citing": 0,
+    "collections": [],
+    "analysis": {
+      "motivation": "This work addresses the challenges in molecular dynamics (MD) simulations, particularly the specialized and time-consuming process of writing LAMMPS scripts. It aims to leverage large language models (LLMs) to improve code generation and domain-specific question answering, which are critical for advancing AI-driven industrial-scale simulations.",
+      "problem_formulation": "The paper focuses on improving the performance of LLMs in MD scenarios, which is hindered by limited domain-specific data, high deployment costs of state-of-the-art models, and low code executability in such specialized tasks.",
+      "methodology": "The paper introduces MDAgent2, an end-to-end framework consisting of a domain-specific data-construction pipeline for generating datasets on MD knowledge, question answering, and code generation. It employs a three-stage post-training strategy: continued pre-training (CPT), supervised fine-tuning (SFT), and reinforcement learning (RL). Additionally, MD-GRPO, a closed-loop RL method using simulation outcomes as reward signals, ensures continual refinement of models. The system integrates code generation, execution, evaluation, and self-correction within MDAgent2-RUNTIME.",
+      "results": {
+        "key_findings": [
+          "MDAgent2 achieves performance surpassing several strong baselines in LAMMPS code generation and MD question answering.",
+          "MD-GRPO effectively recycles low-reward trajectories for continual refinement.",
+          "MD-EvalBench is introduced as the first benchmark for evaluating LAMMPS code generation and MD question answering."
+        ],
+        "metrics": "Not mentioned",
+        "datasets": [
+          "MD knowledge dataset",
+          "MD question answering dataset",
+          "MD code generation dataset"
+        ],
+        "baselines": "Not mentioned"
+      },
+      "ablations": "Not mentioned",
+      "related_work": "The paper builds upon its predecessor, MDAgent, and systematically demonstrates the adaptability of large language models in industrial simulation tasks. It improves on prior work by introducing domain-specific datasets, a three-stage training strategy, and a closed-loop RL approach.",
+      "training_approach": "Supervised fine-tuning, reinforcement learning, and continued pre-training.",
+      "limitations": [
+        "High deployment costs of state-of-the-art LLMs.",
+        "Challenges in obtaining sufficient domain-specific data for MD tasks."
+      ],
+      "future_work": [
+        "Expansion of domain-specific datasets for broader MD scenarios.",
+        "Improvement of the closed-loop RL method for more robust simulation-based refinement."
+      ],
+      "simple_explanation": "MDAgent2 is a specialized AI system that generates molecular dynamics simulation scripts and answers questions about molecular dynamics. It uses advanced training techniques and simulation feedback to refine its results and improve performance.",
+      "example": "Not applicable",
+      "problem_domain": "Natural Language Processing (NLP)",
+      "sub_domain": "Code Generation and Domain-Specific Question Answering",
+      "innovation_score": 8,
+      "technical_keywords": [
+        "molecular dynamics",
+        "LAMMPS",
+        "code generation",
+        "domain-specific datasets",
+        "reinforcement learning",
+        "closed-loop RL",
+        "large language models"
+      ],
+      "analysis_type": "abstract",
+      "content_length": 1807
+    }
+  },
+  {
+    "id": "2601.03467",
+    "title": "ThinkRL-Edit: Thinking in Reinforcement Learning for Reasoning-Centric Image Editing",
+    "abstract": "Instruction-driven image editing with unified multimodal generative models has advanced rapidly, yet their underlying visual reasoning remains limited, leading to suboptimal performance on reasoning-centric edits. Reinforcement learning (RL) has been investigated for improving the quality of image editing, but it faces three key challenges: (1) limited reasoning exploration confined to denoising stochasticity, (2) biased reward fusion, and (3) unstable VLM-based instruction rewards. In this work, we propose ThinkRL-Edit, a reasoning-centric RL framework that decouples visual reasoning from image synthesis and expands reasoning exploration beyond denoising. To the end, we introduce Chain-of-Thought (CoT)-based reasoning sampling with planning and reflection stages prior to generation in online sampling, compelling the model to explore multiple semantic hypotheses and validate their plausibility before committing to a visual outcome. To avoid the failures of weighted aggregation, we propose an unbiased chain preference grouping strategy across multiple reward dimensions. Moreover, we replace interval-based VLM scores with a binary checklist, yielding more precise, lower-variance, and interpretable rewards for complex reasoning. Experiments show our method significantly outperforms prior work on reasoning-centric image editing, producing instruction-faithful, visually coherent, and semantically grounded edits.",
+    "summary": "Instruction-driven image editing with unified multimodal generative models has advanced rapidly, yet their underlying visual reasoning remains limited, leading to suboptimal performance on reasoning-centric edits. Reinforcement learning (RL) has been investigated for improving the quality of image editing, but it faces three key challenges: (1) limited reasoning exploration confined to denoising stochasticity, (2) biased reward fusion, and (3) unstable VLM-based instruction rewards. In this work, we propose ThinkRL-Edit, a reasoning-centric RL framework that decouples visual reasoning from image synthesis and expands reasoning exploration beyond denoising. To the end, we introduce Chain-of-Thought (CoT)-based reasoning sampling with planning and reflection stages prior to generation in online sampling, compelling the model to explore multiple semantic hypotheses and validate their plausibility before committing to a visual outcome. To avoid the failures of weighted aggregation, we propose an unbiased chain preference grouping strategy across multiple reward dimensions. Moreover, we replace interval-based VLM scores with a binary checklist, yielding more precise, lower-variance, and interpretable rewards for complex reasoning. Experiments show our method significantly outperforms prior work on reasoning-centric image editing, producing instruction-faithful, visually coherent, and semantically grounded edits.",
+    "upvotes": 0,
+    "daily_rank": 11,
+    "published_date": "2026-01-06T23:43:00.000Z",
+    "published_at": "2026-01-06T23:43:00.000Z",
+    "submitted_at": "2026-01-08T02:21:28.741Z",
+    "scraped_at": "2026-01-08T14:48:17.629343",
+    "authors": [
+      "Hengjia Li",
+      "Liming Jiang",
+      "Qing Yan",
+      "Yizhi Song",
+      "Hao Kang",
+      "Zichuan Liu",
+      "Xin Lu",
+      "Boxi Wu",
+      "Deng Cai"
+    ],
+    "institutions": [
+      "ByteDance"
+    ],
+    "organization": "ByteDance",
+    "organization_short": "ByteDance",
+    "arxiv_id": "2601.03467",
+    "arxiv_url": "https://arxiv.org/abs/2601.03467",
+    "pdf_url": "https://arxiv.org/pdf/2601.03467.pdf",
+    "hf_url": "https://huggingface.co/papers/2601.03467",
+    "huggingface_url": "https://huggingface.co/papers/2601.03467",
+    "github_url": "",
+    "project_url": "",
+    "github_stars": 0,
+    "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2601.03467.png",
+    "media_urls": [],
+    "num_comments": 0,
+    "is_author_participating": false,
+    "comments": [],
+    "submitted_by": "taesiri",
+    "ai_summary": "ThinkRL-Edit enhances reasoning-centric image editing through reinforcement learning by expanding visual reasoning exploration beyond denoising stochasticity and using unbiased reward strategies.",
+    "ai_keywords": [
+      "reinforcement learning",
+      "visual reasoning",
+      "image editing",
+      "denoising stochasticity",
+      "chain-of-thought reasoning",
+      "reward fusion",
+      "VLM-based instruction rewards",
+      "reasoning sampling",
+      "semantic hypotheses",
+      "reward aggregation",
+      "binary checklist",
+      "visual coherence",
+      "semantic grounding"
+    ],
+    "badges": [],
+    "models_citing": 0,
+    "datasets_citing": 0,
+    "spaces_citing": 0,
+    "collections": [],
+    "analysis": {
+      "motivation": "This work is important because existing multimodal generative models for instruction-driven image editing struggle with reasoning-centric edits. It addresses limitations in visual reasoning and aims to improve the coherence and semantic accuracy of edits in complex scenarios.",
+      "problem_formulation": "The problem is the limited reasoning capabilities of current image editing models, which lead to suboptimal performance for reasoning-centric edits. Key challenges include restricted exploration confined to denoising, biased reward fusion in RL frameworks, and unstable visual language model (VLM)-based instruction rewards.",
+      "methodology": "The paper introduces ThinkRL-Edit, a reasoning-centric RL framework that decouples visual reasoning from image synthesis. It uses Chain-of-Thought (CoT)-based reasoning sampling with planning and reflection stages prior to generation, enabling the model to explore and validate multiple semantic hypotheses. It also proposes an unbiased chain preference grouping strategy for reward fusion and replaces interval-based VLM scores with a binary checklist for more precise and interpretable rewards.",
+      "results": {
+        "key_findings": [
+          "Significant improvement in reasoning-centric image editing.",
+          "Produces instruction-faithful and visually coherent edits.",
+          "Generates semantically grounded outcomes compared to prior methods."
+        ],
+        "metrics": {
+          "accuracy": "Not mentioned",
+          "F1": "Not mentioned"
+        },
+        "datasets": [
+          "Not mentioned"
+        ],
+        "baselines": [
+          "Not mentioned"
+        ]
+      },
+      "ablations": "Not mentioned",
+      "related_work": "This work improves on prior approaches by addressing reasoning limitations, biased reward aggregation, and instability in VLM-based instruction rewards. It expands exploration beyond denoising stochasticity and introduces interpretable reward mechanisms.",
+      "training_approach": "Reinforcement learning",
+      "limitations": [
+        "Limited detail on datasets and evaluation metrics.",
+        "Potential reliance on specific VLM technologies, which may introduce biases."
+      ],
+      "future_work": [
+        "Extend the framework to support more complex reasoning tasks.",
+        "Investigate scalability to larger datasets or real-world scenarios."
+      ],
+      "simple_explanation": "ThinkRL-Edit enhances image editing by separating reasoning from image synthesis and using a planning-reflection approach to explore multiple possibilities before committing to edits. It improves reward precision and reasoning exploration for better outcomes.",
+      "example": "Not applicable",
+      "problem_domain": "Computer Vision",
+      "sub_domain": "Image Editing with Reasoning",
+      "innovation_score": 8,
+      "technical_keywords": [
+        "Reinforcement Learning",
+        "Visual Reasoning",
+        "Image Editing",
+        "Chain-of-Thought",
+        "Multimodal Generative Models"
+      ],
+      "analysis_type": "abstract",
+      "content_length": 1430
+    }
+  },
+  {
+    "id": "2601.03236",
+    "title": "MAGMA: A Multi-Graph based Agentic Memory Architecture for AI Agents",
+    "abstract": "Memory-Augmented Generation (MAG) extends Large Language Models with external memory to support long-context reasoning, but existing approaches largely rely on semantic similarity over monolithic memory stores, entangling temporal, causal, and entity information. This design limits interpretability and alignment between query intent and retrieved evidence, leading to suboptimal reasoning accuracy. In this paper, we propose MAGMA, a multi-graph agentic memory architecture that represents each memory item across orthogonal semantic, temporal, causal, and entity graphs. MAGMA formulates retrieval as policy-guided traversal over these relational views, enabling query-adaptive selection and structured context construction. By decoupling memory representation from retrieval logic, MAGMA provides transparent reasoning paths and fine-grained control over retrieval. Experiments on LoCoMo and LongMemEval demonstrate that MAGMA consistently outperforms state-of-the-art agentic memory systems in long-horizon reasoning tasks.",
+    "summary": "Memory-Augmented Generation (MAG) extends Large Language Models with external memory to support long-context reasoning, but existing approaches largely rely on semantic similarity over monolithic memory stores, entangling temporal, causal, and entity information. This design limits interpretability and alignment between query intent and retrieved evidence, leading to suboptimal reasoning accuracy. In this paper, we propose MAGMA, a multi-graph agentic memory architecture that represents each memory item across orthogonal semantic, temporal, causal, and entity graphs. MAGMA formulates retrieval as policy-guided traversal over these relational views, enabling query-adaptive selection and structured context construction. By decoupling memory representation from retrieval logic, MAGMA provides transparent reasoning paths and fine-grained control over retrieval. Experiments on LoCoMo and LongMemEval demonstrate that MAGMA consistently outperforms state-of-the-art agentic memory systems in long-horizon reasoning tasks.",
+    "upvotes": 0,
+    "daily_rank": 12,
+    "published_date": "2026-01-06T18:29:43.000Z",
+    "published_at": "2026-01-06T18:29:43.000Z",
+    "submitted_at": "2026-01-08T05:51:09.698Z",
+    "scraped_at": "2026-01-08T14:48:17.629366",
+    "authors": [
+      "Dongming Jiang",
+      "Yi Li",
+      "Guanpeng Li",
+      "Bingzhe Li"
+    ],
+    "institutions": [
+      ""
+    ],
+    "organization": "",
+    "organization_short": "",
+    "arxiv_id": "2601.03236",
+    "arxiv_url": "https://arxiv.org/abs/2601.03236",
+    "pdf_url": "https://arxiv.org/pdf/2601.03236.pdf",
+    "hf_url": "https://huggingface.co/papers/2601.03236",
+    "huggingface_url": "https://huggingface.co/papers/2601.03236",
+    "github_url": "",
+    "project_url": "",
+    "github_stars": 0,
+    "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2601.03236.png",
+    "media_urls": [],
+    "num_comments": 1,
+    "is_author_participating": false,
+    "comments": [],
+    "submitted_by": "udayallu",
+    "ai_summary": "MAGMA is a multi-graph memory architecture that improves long-context reasoning in language models by separating memory representation from retrieval logic across semantic, temporal, causal, and entity dimensions.",
+    "ai_keywords": [
+      "memory-augmented generation",
+      "large language models",
+      "external memory",
+      "long-context reasoning",
+      "semantic similarity",
+      "monolithic memory stores",
+      "interpretability",
+      "query intent",
+      "retrieved evidence",
+      "multi-graph agentic memory",
+      "relational views",
+      "policy-guided traversal",
+      "query-adaptive selection",
+      "structured context construction",
+      "transparent reasoning paths",
+      "fine-grained control",
+      "long-horizon reasoning tasks"
+    ],
+    "badges": [],
+    "models_citing": 0,
+    "datasets_citing": 0,
+    "spaces_citing": 0,
+    "collections": [],
+    "analysis": {
+      "motivation": "This work is important because it addresses limitations in memory-augmented reasoning systems that rely on monolithic memory stores. These traditional systems struggle with interpretability, alignment between query intent and retrieved evidence, and reasoning accuracy over long contexts. The proposed approach aims to overcome these barriers by introducing a structured, multi-graph memory representation that enables more accurate and transparent reasoning.",
+      "problem_formulation": "The exact problem statement is how to improve reasoning accuracy and interpretability in memory-augmented AI systems by addressing the entanglement of semantic, temporal, causal, and entity information in monolithic memory stores.",
+      "methodology": "The paper introduces MAGMA, a multi-graph memory architecture that separates memory items into four orthogonal relational graphs: semantic, temporal, causal, and entity. Retrieval is formulated as a policy-guided traversal across these graphs, allowing for query-adaptive selection and structured context construction. This decouples memory representation from retrieval logic, providing transparent reasoning paths and fine-grained control over the retrieval process.",
+      "results": {
+        "key_findings": [
+          "MAGMA outperforms state-of-the-art agentic memory systems in long-horizon reasoning tasks.",
+          "The multi-graph representation improves interpretability and alignment of retrieved evidence with query intent.",
+          "Policy-guided traversal enables more structured and accurate context construction for reasoning."
+        ],
+        "metrics": {
+          "accuracy": "Not mentioned",
+          "F1": "Not mentioned"
+        },
+        "datasets": [
+          "LoCoMo",
+          "LongMemEval"
+        ],
+        "baselines": [
+          "Not mentioned"
+        ]
+      },
+      "ablations": "Not mentioned",
+      "related_work": "The paper improves on previous memory-augmented systems by introducing a multi-graph representation that decouples memory representation from retrieval logic. It addresses issues such as entangled information and lack of interpretability, which were limitations in prior monolithic memory systems.",
+      "training_approach": "Not mentioned",
+      "limitations": [
+        "The paper does not mention specific limitations, but potential challenges could include the computational overhead of managing and traversing multiple graphs.",
+        "Scalability to extremely large memory stores or highly complex queries is not discussed."
+      ],
+      "future_work": [
+        "Extending the multi-graph approach to other domains beyond long-horizon reasoning tasks.",
+        "Exploring optimization techniques to reduce computational costs of multi-graph traversal."
+      ],
+      "simple_explanation": "MAGMA is a system that helps AI reason over long contexts by storing information in multiple connected graphs (semantic, temporal, causal, and entity). It retrieves relevant data by navigating these graphs based on the specific question being asked, leading to more accurate and transparent reasoning.",
+      "example": "Not applicable",
+      "problem_domain": "Natural Language Processing",
+      "sub_domain": "Memory-Augmented Reasoning",
+      "innovation_score": 8,
+      "technical_keywords": [
+        "memory-augmented reasoning",
+        "multi-graph representation",
+        "policy-guided traversal",
+        "long-horizon reasoning"
+      ],
+      "analysis_type": "abstract",
+      "content_length": 1028
+    }
+  },
+  {
+    "id": "2601.00705",
+    "title": "RGS-SLAM: Robust Gaussian Splatting SLAM with One-Shot Dense Initialization",
+    "abstract": "We introduce RGS-SLAM, a robust Gaussian-splatting SLAM framework that replaces the residual-driven densification stage of GS-SLAM with a training-free correspondence-to-Gaussian initialization. Instead of progressively adding Gaussians as residuals reveal missing geometry, RGS-SLAM performs a one-shot triangulation of dense multi-view correspondences derived from DINOv3 descriptors refined through a confidence-aware inlier classifier, generating a well-distributed and structure-aware Gaussian seed prior to optimization. This initialization stabilizes early mapping and accelerates convergence by roughly 20\\%, yielding higher rendering fidelity in texture-rich and cluttered scenes while remaining fully compatible with existing GS-SLAM pipelines. Evaluated on the TUM RGB-D and Replica datasets, RGS-SLAM achieves competitive or superior localization and reconstruction accuracy compared with state-of-the-art Gaussian and point-based SLAM systems, sustaining real-time mapping performance at up to 925 FPS.",
+    "summary": "We introduce RGS-SLAM, a robust Gaussian-splatting SLAM framework that replaces the residual-driven densification stage of GS-SLAM with a training-free correspondence-to-Gaussian initialization. Instead of progressively adding Gaussians as residuals reveal missing geometry, RGS-SLAM performs a one-shot triangulation of dense multi-view correspondences derived from DINOv3 descriptors refined through a confidence-aware inlier classifier, generating a well-distributed and structure-aware Gaussian seed prior to optimization. This initialization stabilizes early mapping and accelerates convergence by roughly 20\\%, yielding higher rendering fidelity in texture-rich and cluttered scenes while remaining fully compatible with existing GS-SLAM pipelines. Evaluated on the TUM RGB-D and Replica datasets, RGS-SLAM achieves competitive or superior localization and reconstruction accuracy compared with state-of-the-art Gaussian and point-based SLAM systems, sustaining real-time mapping performance at up to 925 FPS.",
+    "upvotes": 0,
+    "daily_rank": 13,
+    "published_date": "2025-12-28T03:45:57.000Z",
+    "published_at": "2025-12-28T03:45:57.000Z",
+    "submitted_at": "2026-01-08T06:08:24.598Z",
+    "scraped_at": "2026-01-08T14:48:17.629386",
+    "authors": [
+      "Wei-Tse Cheng",
+      "Yen-Jen Chiou",
+      "Yuan-Fu Yang"
+    ],
+    "institutions": [
+      "National Yang Ming Chiao Tung University"
+    ],
+    "organization": "National Yang Ming Chiao Tung University",
+    "organization_short": "NYCU",
+    "arxiv_id": "2601.00705",
+    "arxiv_url": "https://arxiv.org/abs/2601.00705",
+    "pdf_url": "https://arxiv.org/pdf/2601.00705.pdf",
+    "hf_url": "https://huggingface.co/papers/2601.00705",
+    "huggingface_url": "https://huggingface.co/papers/2601.00705",
+    "github_url": "",
+    "project_url": "",
+    "github_stars": 0,
+    "thumbnail_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2601.00705.png",
+    "media_urls": [
+      "https://cdn-uploads.huggingface.co/production/uploads/66c72e87ce180000ace77b52/LrpBH6bcSXkiuOQa7EPVj.png"
+    ],
+    "num_comments": 1,
+    "is_author_participating": true,
+    "comments": [],
+    "submitted_by": "Breeze1124",
+    "ai_summary": "RGS-SLAM presents a robust Gaussian-splatting SLAM framework that uses dense multi-view correspondences and DINOv3 descriptors for efficient, stable mapping with improved rendering fidelity.",
+    "ai_keywords": [
+      "Gaussian-splatting",
+      "SLAM",
+      "densification",
+      "Gaussian seed",
+      "triangulation",
+      "DINOv3 descriptors",
+      "confidence-aware inlier classifier",
+      "rendering fidelity",
+      "real-time mapping"
+    ],
+    "badges": [],
+    "models_citing": 0,
+    "datasets_citing": 0,
+    "spaces_citing": 0,
+    "collections": [],
+    "analysis": {
+      "motivation": "This work is important as it addresses the limitations of the densification stage in GS-SLAM systems by introducing an efficient and robust one-shot dense initialization method for Gaussian splatting in SLAM frameworks. It aims to improve early mapping stability, accelerate convergence, and enhance rendering fidelity in complex scenes.",
+      "problem_formulation": "The paper tackles the challenge of progressive geometry densification in Gaussian-splatting SLAM systems, which can lead to instability in early mapping and slower convergence in cluttered or texture-rich environments.",
+      "methodology": "The authors propose RGS-SLAM, which uses a training-free correspondence-to-Gaussian initialization approach. This involves one-shot triangulation of dense multi-view correspondences derived from DINOv3 descriptors, refined by a confidence-aware inlier classifier, to generate a structure-aware Gaussian seed prior to optimization. The method replaces residual-driven densification with a more stable initialization mechanism.",
+      "results": {
+        "key_findings": [
+          "RGS-SLAM accelerates convergence by roughly 20%.",
+          "Achieves higher rendering fidelity in texture-rich and cluttered scenes.",
+          "Sustains real-time mapping performance at up to 925 FPS."
+        ],
+        "metrics": {
+          "accuracy": "Not mentioned",
+          "F1": "Not mentioned"
+        },
+        "datasets": [
+          "TUM RGB-D",
+          "Replica"
+        ],
+        "baselines": [
+          "GS-SLAM",
+          "state-of-the-art Gaussian and point-based SLAM systems"
+        ]
+      },
+      "ablations": "Not mentioned",
+      "related_work": "RGS-SLAM improves upon GS-SLAM by eliminating the residual-driven densification stage and introducing a one-shot dense initialization technique. It achieves better accuracy and mapping stability compared to other state-of-the-art SLAM systems.",
+      "training_approach": "Zero-shot (training-free initialization)",
+      "limitations": [
+        "Not mentioned explicitly, but the reliance on dense multi-view correspondences might pose challenges in low-texture or sparse environments.",
+        "Potential computational overhead from DINOv3 descriptor refinement and inlier classification."
+      ],
+      "future_work": [
+        "Extend the framework to handle sparse or low-texture scenes more effectively.",
+        "Investigate scalability to larger and more complex environments."
+      ],
+      "simple_explanation": "RGS-SLAM simplifies the process of creating accurate 3D maps by using a fast, dense initialization method based on triangulating multi-view correspondences. This approach stabilizes mapping and speeds up convergence compared to traditional methods.",
+      "example": "In a cluttered indoor scene with furniture and decorations, RGS-SLAM can quickly initialize a dense Gaussian-based map using DINOv3 descriptors, allowing for real-time rendering and precise localization.",
+      "problem_domain": "Computer Vision",
+      "sub_domain": "Simultaneous Localization and Mapping (SLAM)",
+      "innovation_score": 8,
+      "technical_keywords": [
+        "Gaussian Splatting",
+        "SLAM",
+        "Dense Initialization",
+        "DINOv3",
+        "Real-time Mapping"
+      ],
+      "analysis_type": "abstract",
+      "content_length": 1015
+    }
+  }
+]

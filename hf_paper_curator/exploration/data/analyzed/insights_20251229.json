@@ -1,0 +1,153 @@
+{
+  "analysis_types": {
+    "full_pdf": 2,
+    "abstract": 11
+  },
+  "top_domains": [
+    [
+      "Computer Vision",
+      5
+    ],
+    [
+      "Natural Language Processing (NLP)",
+      1
+    ],
+    [
+      "Reinforcement Learning",
+      1
+    ],
+    [
+      "Natural Language Processing",
+      1
+    ],
+    [
+      "Weather modeling",
+      1
+    ]
+  ],
+  "training_approaches": [
+    [
+      "Not mentioned",
+      5
+    ],
+    [
+      "supervised",
+      2
+    ],
+    [
+      "Supervised",
+      1
+    ],
+    [
+      "self-supervised",
+      1
+    ],
+    [
+      "Not applicable (method is training-free)",
+      1
+    ],
+    [
+      "Domain-Adaptive Pre-Training and Task-Aligned Reinforcement Learning",
+      1
+    ],
+    [
+      "reinforcement learning",
+      1
+    ],
+    [
+      "Not applicable",
+      1
+    ]
+  ],
+  "avg_innovation_score": 7.769230769230769,
+  "highly_innovative": 13,
+  "popular_datasets": [
+    [
+      "o",
+      8
+    ],
+    [
+      "t",
+      8
+    ],
+    [
+      "e",
+      8
+    ],
+    [
+      "n",
+      8
+    ],
+    [
+      "Not mentioned",
+      4
+    ],
+    [
+      "N",
+      4
+    ],
+    [
+      " ",
+      4
+    ],
+    [
+      "m",
+      4
+    ],
+    [
+      "i",
+      4
+    ],
+    [
+      "d",
+      4
+    ]
+  ],
+  "papers_with_github": 8,
+  "github_percentage": 61.53846153846154,
+  "total_github_stars": 22,
+  "avg_github_stars": 2.75,
+  "total_upvotes": 102,
+  "avg_upvotes": 7.846153846153846,
+  "total_papers": 13,
+  "top_institutions": [
+    [
+      "Tencent",
+      1
+    ],
+    [
+      "KAIST AI",
+      1
+    ],
+    [
+      "TongyiLab",
+      1
+    ],
+    [
+      "Tsinghua IIGroup",
+      1
+    ],
+    [
+      "National University of Singapore",
+      1
+    ]
+  ],
+  "cluster_count": 5,
+  "largest_cluster": {
+    "id": 1,
+    "cluster_name": "Multimodal Perception and Reasoning",
+    "theme": "Research on improving multimodal AI systems, focusing on reasoning, perceptual shaping, and unified understanding across modalities.",
+    "key_topics": [
+      "multimodal reasoning",
+      "vision-language models",
+      "perceptual shaping"
+    ],
+    "paper_count": 4,
+    "paper_ids": [
+      "2512.22120",
+      "2512.21675",
+      "2512.21643",
+      "2512.18745"
+    ]
+  }
+}
